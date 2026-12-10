@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://adk.worldcloud.com/about/</loc></url>
-  <url><loc>https://adk.worldcloud.com/adk-session-monitor/claude-code-not-responding-filemaker-adk.html</loc></url>
-  <url><loc>https://adk.worldcloud.com/adk-session-monitor/</loc></url>
-  <url><loc>https://adk.worldcloud.com/agentic-development-toolkit/consulting.html</loc></url>
-  <url><loc>https://adk.worldcloud.com/agentic-development-toolkit/for-businesses.html</loc></url>
-  <url><loc>https://adk.worldcloud.com/agentic-development-toolkit/for-developers.html</loc></url>
-  <url><loc>https://adk.worldcloud.com/agentic-development-toolkit/</loc></url>
-  <url><loc>https://adk.worldcloud.com/client-hub/</loc></url>
-  <url><loc>https://adk.worldcloud.com/consulting/</loc></url>
-  <url><loc>https://adk.worldcloud.com/contact/</loc></url>
-  <url><loc>https://adk.worldcloud.com/hosting/</loc></url>
-  <url><loc>https://adk.worldcloud.com/</loc></url>
+  <url><loc>https://adk.worldcloud.com/adk-session-monitor/claude-code-not-responding-filemaker-adk.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://adk.worldcloud.com/adk-session-monitor/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://adk.worldcloud.com/agentic-development-kit/consulting.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://adk.worldcloud.com/agentic-development-kit/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
