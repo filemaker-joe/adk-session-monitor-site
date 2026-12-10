@@ -1,0 +1,41 @@
+name: Deploy to worldcloud.com
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (list what would change, upload nothing)"
+        type: boolean
+        default: true
+concurrency: deploy-worldcloud
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production copy
+        run: python3 scripts/build-prod.py
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 20 -H "$HOST" >> ~/.ssh/known_hosts
+      - name: Back up current site on the server
+        if: ${{ !inputs.dry_run }}
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+          DPATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 "$USER_@$HOST" \
+            "test -d '$DPATH' && tar czf \"\$HOME/worldcloud-site-backup-\$(date +%Y%m%d-%H%M%S).tgz\" -C '$DPATH' ."
+      - name: Upload (never deletes files on the server)
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+          DPATH: ${{ secrets.DEPLOY_PATH }}
+          DRY: ${{ inputs.dry_run && '-n' || '' }}
+        run: |
+          rsync -rltvz $DRY --checksum -e "ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30" prod/ "$USER_@$HOST:$DPATH/"
