@@ -1,206 +1,232 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADK Session Monitor: Fix Hung FileMaker ADK Sessions (Mac)</title>
-<meta name="description" content="A Mac app that shows which Claris FileMaker Agentic Development Kit (ADK) processes are stuck, so Claude Code and other AI agents stop hanging.">
-<link rel="canonical" href="https://adk.worldcloud.com/">
-<meta property="og:url" content="https://adk.worldcloud.com/">
-<meta property="og:image" content="https://adk.worldcloud.com/adk-session-monitor-social.png">
-<meta name="twitter:image" content="https://adk.worldcloud.com/adk-session-monitor-social.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ADK Session Monitor: Fix Hung FileMaker ADK Sessions">
-<meta property="og:description" content="See which Claris FileMaker Agentic Development Kit processes are stuck and stop them, so your AI agent can get back to work.">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ADK Session Monitor","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 11 or later","description":"A Mac app that lists ADK processes used by AI coding agents working in Claris FileMaker files, shows which are stuck, and stops them.","publisher":{"@type":"Organization","name":"Worldcloud, Inc."}}</script>
-<link rel="icon" href="app-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldCloud — FileMaker Hosting &amp; Consulting</title>
+<meta name="description" content="WorldCloud provides specialist FileMaker hosting and consulting for developers and businesses. Problem Solvers since 1998. Long-time speakers, presenters, and exhibitors at the FileMaker Developer Conference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Claude Code hang when it works with FileMaker?","acceptedAnswer":{"@type":"Answer","text":"Claude Code reaches a FileMaker file through local ADK programs. If the adk mcp server has stopped responding, a command is waiting on a prompt, or FileMaker Pro is showing a dialog, the request never gets an answer and the agent seems to freeze."}},{"@type":"Question","name":"What is the Claris Agentic Development Kit?","acceptedAnswer":{"@type":"Answer","text":"It lets AI coding agents such as Claude Code, Cursor and Codex work directly inside a FileMaker file, on its schema, layouts, scripts and calculations."}},{"@type":"Question","name":"How do I stop a stuck ADK MCP server?","acceptedAnswer":{"@type":"Answer","text":"Find its row in ADK Session Monitor, choose Stop, then Stop Gracefully. If it is still running a few seconds later, choose Force Quit, then start a new session."}}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "worldcloud",
+  "url": "https://worldcloud.com/",
+  "logo": "https://worldcloud.com/assets/img/logo-mark.svg",
+  "description": "FileMaker hosting and consulting since 1998.",
+  "foundingDate": "1998"
+}
+</script>
 </head>
 <body>
-<div class="bar"></div>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><img src="app-icon.png" alt="" width="38" height="38"> ADK Session Monitor</div>
-    <div class="by"><span>from</span><div class="plate"><img src="worldcloud-logo.png" alt="Worldcloud"></div></div>
-  </header>
 
-  <main>
-    <div class="hero">
-      <p class="kicker">For Claris FileMaker Agentic Development. <a href="#adk">Why do agents hang?</a></p>
-      <h1>Know when an ADK session stops answering.</h1>
-      <p class="lede">ADK Session Monitor is a Mac app that lists every ADK process on your machine, shows which ones are healthy, and stops the ones that are stuck.</p>
-      <div class="cta">
-        <a class="btn solo" href="https://github.com/filemaker-joe/adk-session-monitor-site/releases/latest/download/ADK-Session-Monitor-arm64.dmg" download>Download for Mac<small>Apple Silicon (M1 and newer), .dmg</small></a>
-        <span class="alt-link">On an Intel Mac? <a href="https://github.com/filemaker-joe/adk-session-monitor-site/releases/latest/download/ADK-Session-Monitor-x64.dmg" download>Get the Intel version</a></span>
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      <img src="assets/img/logo-mark.svg" alt="" width="24" height="24" class="logo-mark">
+      worldcloud
+    </a>
+    <ul class="nav-links">
+      <li><a href="hosting/index.html">Hosting</a></li>
+      <li><a href="consulting/index.html">Consulting</a></li>
+      <li class="dropdown">
+        <a href="agentic-development-toolkit/index.html">Claris ADK</a>
+        <div class="dropdown-panel">
+          <a href="agentic-development-toolkit/index.html">Overview<small>What the toolkit is and why it matters</small></a>
+          <a href="agentic-development-toolkit/for-developers.html">For FileMaker Developers<small>Where it fits in your build process</small></a>
+          <a href="agentic-development-toolkit/for-businesses.html">For Business Owners<small>What changes for your team</small></a>
+          <a href="agentic-development-toolkit/consulting.html">Get Set Up With Our Help<small>Readiness reviews &amp; implementation</small></a>
+        </div>
+      </li>
+      <li><a href="about/index.html">About</a></li>
+      <li><a href="client-hub/index.html">Client Hub</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="client-hub/index.html" class="btn btn-outline btn-sm">Client Hub</a>
+      <a href="contact/index.html" class="btn btn-primary btn-sm">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="eyebrow" style="color:#3fd4c4;">FileMaker hosting &amp; consulting since 1998</div>
+      <h1>The FileMaker system your business runs on, hosted and supported by people who specialize in FileMaker.</h1>
+      <p class="lead">WorldCloud hosts, secures, and supports FileMaker solutions for developers and the businesses that depend on them — paired with hands-on consulting when you need a system built, migrated, or extended.</p>
+      <div class="hero-actions">
+        <a href="hosting/index.html" class="btn btn-primary">Explore FileMaker Hosting</a>
+        <a href="consulting/index.html" class="btn btn-ghost-light">Talk to a Consultant</a>
       </div>
-      <p class="safe">Needs macOS 11 or later. The first time you open it, macOS asks you to confirm, because this version is not yet signed with an Apple Developer ID. <a href="#install">Here is how.</a></p>
+      <div class="hero-meta">
+        <div><strong>1998</strong>Founded</div>
+        <div><strong>28 years</strong>Serving the FileMaker community</div>
+        <div><strong>FileMaker DevCon</strong>Speakers, presenters &amp; exhibitors</div>
+      </div>
+    </div>
+    <div class="hero-photo-frame">
+      <div class="photo ph-hero">
+        <img src="assets/img/photos/hero-workstation.jpg" alt="Developers working at a dual-monitor workstation" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
-      <figure class="shot">
-        <div class="frame"><picture><source srcset="adk-session-monitor-mac-app.webp" type="image/webp"><img src="adk-session-monitor-mac-app.png" width="2480" height="1660" alt="The ADK Session Monitor window. A summary bar reads 1 stuck or dead, 1 warning, 5 healthy. A table lists seven processes with the stuck ADK server and the orphaned dev server highlighted at the top, each with a Stop button."></picture></div>
-        <figcaption>The monitor window, shown with sample data. The stuck server and the orphaned dev server sit at the top, highlighted.</figcaption>
-      </figure>
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Built for one platform, not every platform</div>
+      <h2>Generic cloud hosting wasn't built for FileMaker. We were.</h2>
+      <p>Most hosting providers treat FileMaker Server like any other application — a guess, a workaround, a support ticket that goes nowhere. WorldCloud is run by people who have deployed, tuned, and rescued FileMaker systems since 1998, so the hosting underneath your solution is configured for FileMaker from the start.</p>
     </div>
 
-    <section aria-labelledby="adk">
-      <div class="two">
-        <div>
-          <h2 id="adk">What the Claris Agentic Development Kit for FileMaker is.</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag">Hosting</span>
+        <div class="photo ph-card">
+          <img src="assets/img/photos/datacenter-home.jpg" alt="Server room network infrastructure" loading="lazy">
         </div>
-        <div class="prose">
-          <p class="big" style="color:var(--ink)">The Claris Agentic Development Kit lets an AI coding agent work directly inside a FileMaker file.</p>
-          <p>Agents such as Claude Code, Cursor and Codex can see and work on a file's schema, layouts, scripts and calculations, using the same script steps, field types and layouts you use today. Claris says no clipboard or XML export is involved. You describe what you need, the agent does the work, and you review what goes into the file.</p>
-          <p>Claris opened a developer preview in December 2026. The preview build expires in February 2027, and general availability is planned for early 2027.</p>
-        </div>
+        <h3>WorldCloud FileMaker Hosting</h3>
+        <p>Managed FileMaker Server hosting on enterprise-grade infrastructure — NVMe storage, automated backups, and a support team that already knows your platform.</p>
+        <a href="hosting/index.html" class="btn btn-outline btn-sm">See hosting plans</a>
       </div>
-
-      <h3 style="font-size:24px; letter-spacing:-.02em; margin:56px 0 0;">How an agent reaches your file</h3>
-      <p class="prose" style="margin:8px 0 0">Between the AI and your file sits a chain of local programs. If any link stops, the agent stops with it.</p>
-      <ol class="chain">
-        <li><b>The AI agent</b><span>Claude Code, or another tool that can call ADK.</span></li>
-        <li class="stall"><b>ADK tools</b><span>The <code>adk</code> command-line tool and the <code>adk mcp</code> server the agent calls.</span><em>Where it most often stalls</em></li>
-        <li><b>FileMaker Pro</b><span>Runs what the agent asks for, inside your open file.</span></li>
-        <li><b>Your file</b><span>Schema, layouts and scripts.</span></li>
-      </ol>
-
-      <h3 style="font-size:24px; letter-spacing:-.02em; margin:56px 0 0;">When a link stalls, the agent goes quiet</h3>
-      <p class="prose" style="margin:8px 0 0">The agent cannot tell you which link failed. It simply stops getting answers, and the same is true for any other AI tool that uses ADK. These are the usual causes:</p>
-      <ul class="breaks">
-        <li><b>A hung ADK server</b><span>An <code>adk mcp</code> process that has stopped responding leaves every tool call waiting.</span></li>
-        <li><b>A command that is waiting</b><span>An <code>adk</code> or <code>filemaker</code> run can sit on a prompt, or wait on a FileMaker dialog, and never finish.</span></li>
-        <li><b>A dialog in FileMaker Pro</b><span>A sign-in or permission dialog holds the work until someone dismisses it, often behind another window.</span></li>
-        <li><b>Leftovers from closed sessions</b><span>Servers and dev servers whose session has ended keep running, use memory and can get in the way of the next session.</span></li>
-      </ul>
-      <p class="prose" style="margin:26px 0 0; color:var(--ink)">ADK Session Monitor watches these processes, so you can see which one is stuck and stop it, instead of guessing why the agent went quiet.</p>
-      <p class="src">About ADK: Claris, <a href="https://www.claris.com/filemaker/agentic-development/">Agentic development with FileMaker</a> and <a href="https://www.claris.com/blog/2026/expanding-access-to-agentic-development-for-filemaker">Expanding access to Agentic Development for FileMaker</a>. The program names and the causes above come from running ADK, not from Claris's announcement pages.</p>
-    </section>
-
-    <section aria-labelledby="problem">
-      <div class="two">
-        <div>
-          <h2 id="problem">A hung session looks exactly like a quiet one.</h2>
+      <div class="card">
+        <span class="tag">Consulting</span>
+        <div class="photo ph-card">
+          <img src="assets/img/photos/consulting-meeting.jpg" alt="Consultant and client reviewing a project together" loading="lazy">
         </div>
-        <div class="prose">
-          <p class="big" style="color:var(--ink)">You ask Claude to read a layout and nothing comes back. Is the ADK server thinking, or has it stopped?</p>
-          <p>ADK runs as several background processes: MCP servers that Claude talks to, command-line runs, web viewer dev servers and their helpers. When one stops responding, nothing on screen tells you which. Activity Monitor lists hundreds of processes and does not know which ones are ADK.</p>
-          <p>ADK Session Monitor shows only the ADK ones, says what state each is in, and gives you a Stop button on every row.</p>
-        </div>
+        <h3>FileMaker Consulting</h3>
+        <p>From new custom apps to rescuing a system nobody wants to touch — our developers plan, build, migrate, and maintain FileMaker solutions for teams that can't afford downtime.</p>
+        <a href="consulting/index.html" class="btn btn-outline btn-sm">See consulting services</a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section aria-labelledby="states">
-      <h2 id="states">Four states, each with a plain meaning.</h2>
-      <p class="prose" style="margin:0 0 26px">Status comes from the process state, its CPU activity and whether the process that started it is still alive. Stuck and dead rows rise to the top.</p>
-      <div class="ladder">
-        <div class="rung"><div><span class="pill ok">Healthy</span></div><div><b>Running normally.</b><span>An ADK server that is waiting between requests is normal, so a quiet server is not a fault on its own.</span></div></div>
-        <div class="rung"><div><span class="pill warn">Warning</span></div><div><b>Orphaned, or using a lot of CPU.</b><span>Orphaned means the Claude session that started it has gone, so nothing can talk to it. It is usually a leftover you can stop.</span></div></div>
-        <div class="rung"><div><span class="pill bad">Stuck</span></div><div><b>Suspended, blocked, spinning or not responding.</b><span>This includes an ADK server whose main thread is blocked, which the app detects directly (see below).</span></div></div>
-        <div class="rung"><div><span class="pill bad">Dead</span></div><div><b>Already exited, but not cleaned up.</b><span>A zombie. Stopping it does nothing, so the app points you at its parent instead.</span></div></div>
-      </div>
-    </section>
-
-    <section aria-labelledby="probe">
-      <div class="two">
-        <div>
-          <h2 id="probe">It checks whether the server is actually listening.</h2>
+<section class="section-tint">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <div class="eyebrow new">Claris Agentic Development Kit for FileMaker</div>
+        <h2>Claris is shipping its Agentic Development Kit for FileMaker. We're already building on it.</h2>
+        <p>Claris is rolling out agentic, AI-assisted development tools for the FileMaker platform. If you're a developer, that changes how you build. If you run the business, that changes how fast your team can move. Either way, guessing is expensive — we're positioning WorldCloud clients to use it correctly from day one.</p>
+        <div class="note-callout">
+          <strong>Editable:</strong> Confirm exact feature names, release timing, and capabilities of the Claris Agentic Development Kit for FileMaker before publishing — this section is written to be accurate to whatever Claris ships, but the specifics on the toolkit pages need your sign-off since this audience will know the details cold.
         </div>
-        <div class="prose">
-          <p>Looking at CPU alone cannot tell a healthy idle server from a hung one, because both use almost none. So every ten seconds the app takes a one-second snapshot of what each ADK server is doing.</p>
-          <p>A healthy idle server is waiting for its next request. If a server is busy doing something else on two checks in a row, about twenty seconds, it is marked Stuck, along with what it is blocked on.</p>
-          <p>This is a strong signal, not proof. A server that is waiting but broken in some other way can still look healthy.</p>
-        </div>
+        <a href="agentic-development-toolkit/index.html" class="btn btn-primary">Learn what it means for you</a>
       </div>
-    </section>
+      <div class="photo ph-square">
+        <img src="assets/img/photos/agentic-teaser.jpg" alt="Developer working at a dual-monitor setup" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section aria-labelledby="how">
-      <h2 id="how">Three steps from "is it hung?" to fixed.</h2>
-      <ol class="steps">
-        <li><h3>Open the app</h3><p>It starts watching straight away and refreshes every two seconds. No setup, no account.</p></li>
-        <li><h3>Look at the top</h3><p>The summary bar tells you the state in one line. Problem rows are highlighted and listed first.</p></li>
-        <li><h3>Stop what is stuck</h3><p>Stop Gracefully asks the process to finish. If it will not, Force Quit ends it immediately.</p></li>
-      </ol>
-    </section>
+<section class="section-navy">
+  <div class="container">
+    <div class="section-head">
+      <h2>Infrastructure that doesn't cut corners</h2>
+      <p>WorldCloud hosting runs on the same class of infrastructure trusted by more than 5 million website owners worldwide — we layer FileMaker-specific configuration, monitoring, and support on top of it.</p>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><strong>NVMe + LiteSpeed</strong><span>Storage &amp; server stack tuned for speed</span></div>
+      <div class="stat"><strong>Daily backups</strong><span>Automated, with easy point-in-time restore</span></div>
+      <div class="stat"><strong>Global network</strong><span>Multiple data center regions</span></div>
+      <div class="stat"><strong>Free SSL + malware scanning</strong><span>Built in, not an upsell</span></div>
+    </div>
+  </div>
+</section>
 
-    <section aria-labelledby="features">
-      <h2 id="features">Built for the day something goes wrong.</h2>
-      <dl class="feats">
-        <div><dt>A live indicator you can trust</dt><dd>A spinning Live badge shows the app is refreshing. It turns grey when paused and red if it loses its data.</dd></div>
-        <div><dt>Explanations on hover</dt><dd>Hover a status, parent, CPU, memory or file count for a short plain-language summary of what the number means.</dd></div>
-        <div><dt>Helpers grouped under their parent</dt><dd>See which dev server owns which helper, and get a warning before you stop a parent that others depend on.</dd></div>
-        <div><dt>Notifications when something sticks</dt><dd>Turn on Notify me and a desktop notification appears when a process becomes stuck or dead. The window title shows the count too.</dd></div>
-        <div><dt>Memory and thread trends</dt><dd>Two small charts show totals over the last few minutes, so a slow climb is easy to spot.</dd></div>
-        <div><dt>Jump to the folder</dt><dd>Every process shows the project folder it is working in, with a button that opens it in Finder.</dd></div>
-        <div><dt>Open files, on demand</dt><dd>Hover a file count to see exactly which files, sockets and pipes a process holds open.</dd></div>
-        <div><dt>Light and dark, any window size</dt><dd>It follows your Mac's appearance, and on a narrow window the table becomes one card per process.</dd></div>
-      </dl>
-    </section>
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From first conversation to a live, supported system</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card-flat">
+        <h3>1. Tell us what you're running</h3>
+        <p>Current FileMaker Server setup, hosting provider, custom app, or a project that hasn't been built yet — we start with a real conversation, not a form.</p>
+      </div>
+      <div class="card-flat">
+        <h3>2. Get a straight recommendation</h3>
+        <p>A hosting plan, a consulting scope, or both — sized to your system, not a one-size template. No pressure to buy more than you need.</p>
+      </div>
+      <div class="card-flat">
+        <h3>3. We migrate, build, or take over support</h3>
+        <p>We handle the cutover or the build, then stay on as the team you call when something needs to change.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section aria-labelledby="private">
-      <div class="private">
-        <h2 id="private" style="max-width:none">It stays on your Mac.</h2>
+<section class="section-tint">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Ready to talk about your FileMaker system?</h2>
+        <p>Hosting, consulting, or both — one conversation gets you a straight answer.</p>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="contact/index.html" class="btn btn-primary">Get a Quote</a>
+        <a href="contact/index.html" class="btn btn-ghost-light">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-light">
+          <img src="assets/img/logo-mark.svg" alt="" width="24" height="24" class="logo-mark">
+          worldcloud
+        </a>
+        <p style="margin-top:14px; max-width:32ch;">FileMaker hosting and consulting since 1998.</p>
+      </div>
+      <div>
+        <h4>Hosting</h4>
         <ul>
-          <li><b>Local only.</b> The app's server listens on your own machine and nowhere else, and stopping anything needs a key that only the app has.</li>
-          <li><b>Nothing is sent anywhere.</b> It reads your process list and open files on this Mac and shows them in its window.</li>
-          <li><b>Narrow by design.</b> It can stop only processes it is currently listing, and every stop asks you to confirm. FileMaker Pro itself is never listed.</li>
+          <li><a href="hosting/index.html">Plans &amp; Pricing</a></li>
+          <li><a href="hosting/index.html#migration">Free Migration</a></li>
+          <li><a href="hosting/index.html#faq">Hosting FAQ</a></li>
         </ul>
       </div>
-    </section>
-
-    <section id="install" aria-labelledby="faq">
-      <h2 id="faq">Installing, and questions.</h2>
-      <details>
-        <summary>Why does Claude Code hang when it works with FileMaker?</summary>
-        <p>Claude Code reaches a FileMaker file through local ADK programs. If the <code>adk mcp</code> server has stopped responding, a command is waiting on a prompt, or FileMaker Pro is showing a dialog, the request never gets an answer and the agent seems to freeze. ADK Session Monitor shows which of those is happening. See <a href="claude-code-not-responding-filemaker-adk.html">how to find and stop the stuck process</a>.</p>
-      </details>
-      <details>
-        <summary>What is the Claris Agentic Development Kit?</summary>
-        <p>It is Claris's way of letting AI coding agents such as Claude Code, Cursor and Codex work directly inside a FileMaker file, on its schema, layouts, scripts and calculations. Some people call it the Agentic Development Toolkit. Claris's own pages use "Agentic Development Kit".</p>
-      </details>
-      <details>
-        <summary>How do I stop a stuck ADK MCP server?</summary>
-        <p>Find its row in the monitor, choose Stop, then Stop Gracefully. If it is still listed a few seconds later, choose Force Quit. Then start a new session so the agent reconnects.</p>
-      </details>
-      <details>
-        <summary>How do I install it?</summary>
-        <p>Open the downloaded <code>.dmg</code> and drag ADK Session Monitor into Applications. Then open it from Applications.</p>
-      </details>
-      <details>
-        <summary>macOS says it cannot verify the app. What do I do?</summary>
-        <p>This version is not yet signed with an Apple Developer ID, so macOS asks you to confirm it the first time. In Applications, hold Control and click the app, choose Open, then choose Open again in the dialog. If that option is missing, go to System Settings, Privacy and Security, and choose Open Anyway next to the message about ADK Session Monitor. You only do this once.</p>
-      </details>
-      <details>
-        <summary>Which processes does it show?</summary>
-        <p>ADK MCP servers, ADK and filemaker command-line runs, web viewer dev servers and their esbuild helpers, all owned by your user account.</p>
-      </details>
-      <details>
-        <summary>Will it stop something I need?</summary>
-        <p>Only if you choose to. Nothing is stopped automatically. Each stop, and each "Stop all" button, shows what it will end and asks you to confirm first.</p>
-      </details>
-      <details>
-        <summary>Does it work on Windows or Linux?</summary>
-        <p>Not yet. This version is for Mac. Claris has not released the Agentic Development Kit for Windows, and we plan to update the tool once it does.</p>
-      </details>
-    </section>
-
-    <section class="final" aria-labelledby="get">
-      <h2 id="get">Get it before the next session hangs.</h2>
-      <div class="cta">
-        <a class="btn solo" href="https://github.com/filemaker-joe/adk-session-monitor-site/releases/latest/download/ADK-Session-Monitor-arm64.dmg" download>Download for Mac<small>Apple Silicon (M1 and newer), .dmg</small></a>
-        <span class="alt-link">On an Intel Mac? <a href="https://github.com/filemaker-joe/adk-session-monitor-site/releases/latest/download/ADK-Session-Monitor-x64.dmg" download>Get the Intel version</a></span>
+      <div>
+        <h4>Consulting</h4>
+        <ul>
+          <li><a href="consulting/index.html">Services</a></li>
+          <li><a href="consulting/index.html#process">Our Process</a></li>
+        </ul>
       </div>
-    </section>
-  </main>
+      <div>
+        <h4>Claris ADK</h4>
+        <ul>
+          <li><a href="agentic-development-toolkit/index.html">Overview</a></li>
+          <li><a href="agentic-development-toolkit/for-developers.html">For Developers</a></li>
+          <li><a href="agentic-development-toolkit/for-businesses.html">For Businesses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about/index.html">About</a></li>
+          <li><a href="client-hub/index.html">Client Hub</a></li>
+          <li><a href="contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 1998–2026 WorldCloud. All rights reserved.</span>
+      <span>Founded 1998 · FileMaker Developer Conference speakers, presenters &amp; exhibitors</span>
+    </div>
+  </div>
+</footer>
 
-  <footer>
-    <span>&copy; <span id="y">2026</span> Worldcloud, Inc.</span>
-    <span>ADK Session Monitor 1.0.0</span>
-    <span style="flex-basis:100%">FileMaker and Claris are trademarks of Claris International Inc. ADK Session Monitor is made by Worldcloud, Inc.</span>
-  </footer>
-</div>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
