@@ -38,4 +38,4 @@ jobs:
           DPATH: ${{ secrets.DEPLOY_PATH }}
           DRY: ${{ inputs.dry_run && '-n' || '' }}
         run: |
-          rsync -rltvz $DRY --checksum -e "ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30" prod/ "$USER_@$HOST:$DPATH/"
+          rsync -rltvz $DRY --checksum --protect-args --chown=fmserver:fmsadmin --chmod=D755,F644 -e "ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30" prod/ "$USER_@$HOST:$DPATH/"
