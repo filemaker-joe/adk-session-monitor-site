@@ -1,10 +1,10 @@
 /* Blue tech look: deeper navy, planet art, glow accents */
 :root{--glow:0 0 0 1px rgba(63,212,196,.25),0 12px 40px rgba(35,119,240,.25)}
-.hero{background:radial-gradient(1200px 600px at 78% 40%,rgba(35,119,240,.28),transparent 70%),linear-gradient(180deg,#050f24 0%,var(--navy-900) 70%,var(--navy-800) 100%);position:relative}
+.hero{background:radial-gradient(1200px 700px at 70% 20%,rgba(47,140,255,.45),transparent 70%),linear-gradient(180deg,#041030 0%,#0a2a73 65%,#0d3a9a 100%);position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050f24 0%,rgba(5,15,36,.92) 38%,rgba(5,15,36,0) 68%),url(../img/hero-globe.svg) right center/auto 100% no-repeat;pointer-events:none}
 .hero .container{position:relative}
 .hero-photo-frame{opacity:.98}
-.page-header{background:radial-gradient(900px 400px at 85% 30%,rgba(35,119,240,.35),transparent 70%),linear-gradient(180deg,#050f24,var(--navy-900));border-bottom:0;position:relative;overflow:hidden;color:#cfd8e8}
+.page-header{background:radial-gradient(900px 400px at 80% 20%,rgba(47,140,255,.5),transparent 70%),linear-gradient(180deg,#041030,#0a2a73);border-bottom:0;position:relative;overflow:hidden;color:#cfd8e8}
 .page-header::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050f24 0%,rgba(5,15,36,.9) 45%,rgba(5,15,36,0) 80%),url(../img/hero-globe.svg) right center/auto 260% no-repeat;opacity:.9;pointer-events:none}
 .page-header .container{position:relative}
 .page-header h1{color:#fff}.page-header p{color:#cfd8e8}
