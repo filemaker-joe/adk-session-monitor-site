@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What You Can Do with the Claris ADK | worldcloud</title>
+<meta name="description" content="See what an AI agent can do in a FileMaker file with the Claris Agentic Development Kit: scripts, layouts, schema, calculations and web viewer apps, with you reviewing every change.">
+<link rel="canonical" href="https://adk.worldcloud.com/agentic-development-kit/demo.html">
+<meta property="og:url" content="https://adk.worldcloud.com/agentic-development-kit/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="worldcloud">
+<meta property="og:title" content="What You Can Do with the Claris ADK | worldcloud">
+<meta property="og:description" content="See what an AI agent can do in a FileMaker file with the Claris Agentic Development Kit: scripts, layouts, schema, calculations and web viewer apps, with you reviewing every change.">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "worldcloud",
+  "url": "https://adk.worldcloud.com/",
+  "logo": "https://adk.worldcloud.com/assets/img/logo-mark.svg",
+  "description": "FileMaker hosting and consulting since 1998.",
+  "foundingDate": "1998"
+}
+</script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tabs button{font:inherit;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.tabs button:focus-visible{outline:3px solid var(--teal-400);outline-offset:2px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.prompt{background:var(--navy-950);color:#e6edf7;border-radius:var(--radius-md);padding:20px 22px}
+.prompt small{display:block;color:#9fb0c9;margin-bottom:8px}
+.prompt p{color:#e6edf7;margin:0;font-size:1.02rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);margin-bottom:10px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--teal-500);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.steps li.you{border-color:var(--amber-500);background:#fff8ee}
+.steps li.you::before{background:var(--amber-500)}
+.steps b{display:block}
+.steps code{font-size:.85em}
+.result{margin-top:14px;font-size:.92rem;color:var(--slate-600)}
+.mock{border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;background:var(--paper);box-shadow:var(--shadow-card)}
+.hint{font-size:.85rem;color:var(--slate-600);margin:10px 0 0}
+.mock input[type=search]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:10px;box-sizing:border-box}
+.mm{display:grid;grid-template-columns:130px 1fr;gap:12px}
+.mm ul{list-style:none;margin:0;padding:0}.mm li button{width:100%;text-align:left;font:inherit;padding:8px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;color:var(--ink)}
+.mm li button[aria-current=true]{background:var(--brand-blue);color:#fff}
+.mm-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.mm-items button{font:inherit;text-align:left;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper-tint);cursor:pointer}
+.mm-items button:focus-visible,.mm li button:focus-visible,th:focus-visible,tr:focus-visible,.drop:focus-visible{outline:3px solid var(--teal-400);outline-offset:1px}
+table.grid{width:100%;border-collapse:collapse;font-size:.9rem}.grid th{text-align:left;cursor:pointer;padding:8px;border-bottom:2px solid var(--line);user-select:none}
+.grid td{padding:8px;border-bottom:1px solid var(--line)}.grid tbody tr{cursor:pointer}.grid tbody tr.sel{background:#e6f1fb}
+.grid th[aria-sort=ascending]::after{content:" \25B2";font-size:.7em}.grid th[aria-sort=descending]::after{content:" \25BC";font-size:.7em}
+.gantt{display:grid;gap:6px}.gantt .gr{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:.85rem}
+.gantt .tr{position:relative;height:24px;background:var(--paper-tint);border-radius:6px}.gantt .bar{position:absolute;top:2px;height:20px;border-radius:5px;border:0;background:var(--teal-500);cursor:pointer}
+.gantt .bar:hover,.gantt .bar:focus-visible{background:var(--brand-blue);outline:none}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.heat button{aspect-ratio:1;border:0;border-radius:4px;cursor:pointer;background:var(--teal-500)}
+.heat button:focus-visible{outline:3px solid var(--navy-900)}
+.drop{border:2px dashed var(--slate-400);border-radius:var(--radius-md);padding:36px 16px;text-align:center;color:var(--slate-600);cursor:pointer}
+.drop.over{border-color:var(--teal-500);background:#e8f9f6}.dzl{margin:10px 0 0;padding-left:18px;font-size:.9rem}
+.js .panel[hidden]{display:none}
+code{background:var(--paper-tint);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav">
+    <a href="../index.html" class="logo">
+      <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+      worldcloud
+    </a>
+    <ul class="nav-links">
+      <li><a href="../hosting/index.html">Hosting</a></li>
+      <li><a href="../consulting/index.html">Consulting</a></li>
+      <li class="dropdown">
+        <a href="index.html">Claris ADK</a>
+        <div class="dropdown-panel">
+          <a href="index.html">Overview<small>What the toolkit is and why it matters</small></a>
+          <a href="for-developers.html">For FileMaker Developers<small>Where it fits in your build process</small></a>
+          <a href="for-businesses.html">For Business Owners<small>What changes for your team</small></a>
+          <a href="consulting.html">Get Set Up With Our Help<small>Readiness reviews &amp; implementation</small></a>
+        </div>
+      </li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../client-hub/index.html">Client Hub</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="../client-hub/index.html" class="btn btn-outline btn-sm">Client Hub</a>
+      <a href="../contact/index.html" class="btn btn-primary btn-sm">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+<div class="page-header"><div class="container">
+<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Claris ADK</a> / What you can do</div>
+<div class="eyebrow new">Live demos</div>
+<h1>What you can do with the Claris ADK</h1>
+<p style="max-width:62ch;font-size:1.05rem;">The Claris Agentic Development Kit lets an AI agent such as Claude Code, Cursor or Codex work inside a FileMaker file: its schema, layouts, scripts and calculations. Try five examples below with sample data.</p>
+</div></div>
+<section><div class="container">
+<div class="tabs" role="tablist" aria-label="Demos">
+<button role="tab" id="t-menu" aria-controls="p-menu" aria-selected="true">Main menu</button>
+<button role="tab" id="t-grid" aria-controls="p-grid" aria-selected="false">Data grids</button>
+<button role="tab" id="t-gantt" aria-controls="p-gantt" aria-selected="false">Gantt chart</button>
+<button role="tab" id="t-heat" aria-controls="p-heat" aria-selected="false">Heatmap</button>
+<button role="tab" id="t-drop" aria-controls="p-drop" aria-selected="false">Drag and drop</button>
+</div>
+
+<div class="panel" role="tabpanel" id="p-menu" aria-labelledby="t-menu"><div class="demo"><div>
+<h2>A main menu that keeps your tables</h2>
+<p>Not everyone wants a new main menu, so this version uses the same tables and relationships as the existing one. Nothing in the schema changes.</p>
+<p>It adds icons, section descriptions and art, search for commands, search for data, keyboard shortcuts, arrow-key support and an optional shortcut bar. You can still select and deselect toolbar items without an Alt-key combination. Like the current menu, it remembers where you were and returns you there.</p></div>
+<div class="mock"><div class="mm"><ul id="mm-nav" aria-label="Sections"></ul><div><input id="mm-q" type="search" placeholder="Search commands" aria-label="Search commands"><div id="mm-items" class="mm-items"></div></div></div><p class="hint">Try it: type to filter, or use the arrow keys in the list.</p></div></div></div>
+
+<div class="panel" role="tabpanel" id="p-grid" aria-labelledby="t-grid"><div class="demo"><div>
+<h2>Data grids to replace portals</h2>
+<p>Portals are hard to sort, hard to search and usually ignore the arrow keys. FileMaker's built-in slider shows real records, but most portals show related ones, so the slider doesn't help.</p>
+<p>This grid sorts on any column, searches as you type and moves with the arrow keys. It needs no global field and no new schema.</p></div>
+<div class="mock"><input id="gr-q" type="search" placeholder="Search this grid" aria-label="Search this grid"><table class="grid" id="gr"><thead><tr><th data-k="n" tabindex="0">Invoice</th><th data-k="c" tabindex="0">Customer</th><th data-k="d" tabindex="0">Days late</th><th data-k="a" tabindex="0">Amount</th></tr></thead><tbody></tbody></table><p class="hint">Click a column to sort. Click a row, then use the up and down arrows.</p></div></div></div>
+
+<div class="panel" role="tabpanel" id="p-gantt" aria-labelledby="t-gantt"><div class="demo"><div>
+<h2>New kinds of objects: Gantt charts</h2>
+<p>FileMaker has never been strong at Gantt charts, but many TypeScript libraries draw them well. ADK handles the part that used to be hard: passing clicks from the web viewer back into FileMaker.</p>
+<p>That means each bar or icon can open its related record.</p></div>
+<div class="mock"><div class="gantt" id="gt"></div><p class="hint" id="gt-out">Click a bar to open its record.</p></div></div></div>
+
+<div class="panel" role="tabpanel" id="p-heat" aria-labelledby="t-heat"><div class="demo"><div>
+<h2>New kinds of objects: heatmap</h2>
+<p>A heatmap shows patterns that a native FileMaker object can't. Here, clicking a day shows the summary for that day.</p></div>
+<div class="mock"><div class="heat" id="ht"></div><p class="hint" id="ht-out">Click a day.</p></div></div></div>
+
+<div class="panel" role="tabpanel" id="p-drop" aria-labelledby="t-drop"><div class="demo"><div>
+<h2>Drag and drop</h2>
+<p>A drop zone that accepts files, folders or manual selections, handled in a web viewer and passed into FileMaker.</p></div>
+<div class="mock"><div class="drop" id="dz" tabindex="0">Drop files here, or press Enter to choose</div><input type="file" id="dzf" multiple hidden><ul id="dzl" class="dzl"></ul><p class="hint">This demo only lists file names in your browser. Nothing is uploaded.</p></div></div></div>
+
+<p class="fine" style="margin-top:28px;font-size:.88rem;color:var(--slate-600);max-width:70ch">The demos above use sample data and are simplified versions of what can be built. Names and features follow Claris's description of the developer preview and may change before general availability. <a href="https://www.claris.com/filemaker/agentic-development/">Claris's overview</a>.</p>
+</div></section>
+<section class="section-tint"><div class="container">
+<div class="section-head"><h2>What stays with you</h2></div>
+<div class="grid-3">
+<div class="card-flat"><h3>You decide</h3><p>The agent proposes and builds. You review what goes into the file, the same way you would review a colleague’s work.</p></div>
+<div class="card-flat"><h3>Standards still apply</h3><p>Naming, fonts and layout rules can be written down once, so the agent follows your conventions.</p></div>
+<div class="card-flat"><h3>Test first</h3><p>Work on a copy or a development file. Treat the first week as practice, not production.</p></div>
+</div></div></section>
+<section><div class="container"><div class="cta-band"><div><h2>Agents get stuck sometimes.</h2><p>When a session stops answering, ADK Session Monitor shows which process is stuck and stops it.</p></div><a class="btn btn-primary" href="../adk-session-monitor/index.html">Get the free Mac app</a></div></div></section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="../index.html" class="logo logo-light">
+          <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+          worldcloud
+        </a>
+        <p style="margin-top:14px; max-width:32ch;">FileMaker hosting and consulting since 1998.</p>
+      </div>
+      <div>
+        <h4>Hosting</h4>
+        <ul>
+          <li><a href="../hosting/index.html">Plans &amp; Pricing</a></li>
+          <li><a href="../hosting/index.html#migration">Free Migration</a></li>
+          <li><a href="../hosting/index.html#faq">Hosting FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Consulting</h4>
+        <ul>
+          <li><a href="../consulting/index.html">Services</a></li>
+          <li><a href="../consulting/index.html#process">Our Process</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Claris ADK</h4>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="for-developers.html">For Developers</a></li>
+          <li><a href="for-businesses.html">For Businesses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../client-hub/index.html">Client Hub</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 1998–2026 worldcloud. All rights reserved.</span>
+      <span>Founded 1998 · FileMaker Developer Conference speakers, presenters &amp; exhibitors</span>
+    </div>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]')),ps=[].slice.call(document.querySelectorAll('[role=tabpanel]'));
+function show(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j==i);t.tabIndex=j==i?0:-1});ps.forEach(function(p,j){p.hidden=j!=i})}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){show((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus()}if(e.key=='ArrowLeft'){show((i+tabs.length-1)%tabs.length);tabs[(i+tabs.length-1)%tabs.length].focus()}})});show(0)})();
+(function(){
+var NAV=[["Dashboards",["Priority list","Job status","Receiving dashboard","Job revenue"]],["Reports",["Aging report","Sales by month","Open orders"]],["Accounting",["Account main","New invoice","Find payment","Transactions"]],["Customer",["Customer list","New customer","Find customer"]]];
+var nav=document.getElementById('mm-nav'),items=document.getElementById('mm-items'),q=document.getElementById('mm-q'),cur=0;
+function drawItems(){var f=q.value.toLowerCase(),all=NAV[cur][1];items.innerHTML='';all.filter(function(x){return x.toLowerCase().indexOf(f)>-1}).forEach(function(x){var b=document.createElement('button');b.textContent=x;items.appendChild(b)})}
+NAV.forEach(function(n,i){var li=document.createElement('li'),b=document.createElement('button');b.textContent=n[0];b.onclick=function(){cur=i;[].forEach.call(nav.querySelectorAll('button'),function(x,j){x.setAttribute('aria-current',j==i)});drawItems()};b.setAttribute('aria-current',i==0);li.appendChild(b);nav.appendChild(li)});
+q.oninput=drawItems;drawItems();
+items.addEventListener('keydown',function(e){var bs=[].slice.call(items.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(e.key=='ArrowRight'||e.key=='ArrowDown'){e.preventDefault();(bs[i+1]||bs[0]).focus()}if(e.key=='ArrowLeft'||e.key=='ArrowUp'){e.preventDefault();(bs[i-1]||bs[bs.length-1]).focus()}});
+var D=[["INV-1042","Acme Supply",41,"$4,200"],["INV-1051","Birch Works",33,"$980"],["INV-1060","Cedar Foods",62,"$12,450"],["INV-1066","Delta Metals",35,"$3,310"],["INV-1071","Evergreen Co",48,"$760"],["INV-1075","Falcon Print",31,"$5,800"]];
+var rows=D.map(function(r){return{n:r[0],c:r[1],d:r[2],a:r[3],av:+r[3].replace(/[$,]/g,'')}}),sk='n',sd=1,sel=0,gb=document.querySelector('#gr tbody'),gq=document.getElementById('gr-q');
+function g(){var f=gq.value.toLowerCase(),v=rows.filter(function(r){return(r.n+r.c+r.d+r.a).toLowerCase().indexOf(f)>-1});v.sort(function(a,b){var x=sk=='a'?a.av:a[sk],y=sk=='a'?b.av:b[sk];return(x>y?1:x<y?-1:0)*sd});sel=Math.max(0,Math.min(sel,v.length-1));gb.innerHTML='';v.forEach(function(r,i){var tr=document.createElement('tr');tr.tabIndex=i==sel?0:-1;if(i==sel)tr.className='sel';tr.innerHTML='<td>'+r.n+'</td><td>'+r.c+'</td><td>'+r.d+'</td><td>'+r.a+'</td>';tr.onclick=function(){sel=i;g();gb.children[i].focus()};gb.appendChild(tr)});[].forEach.call(document.querySelectorAll('#gr th'),function(t){t.setAttribute('aria-sort',t.dataset.k==sk?(sd>0?'ascending':'descending'):'none')})}
+[].forEach.call(document.querySelectorAll('#gr th'),function(t){function go(){if(sk==t.dataset.k)sd=-sd;else{sk=t.dataset.k;sd=1}g()}t.onclick=go;t.onkeydown=function(e){if(e.key=='Enter')go()}});
+gb.addEventListener('keydown',function(e){var n=gb.children.length;if(e.key=='ArrowDown'){e.preventDefault();sel=Math.min(n-1,sel+1);g();gb.children[sel].focus()}if(e.key=='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);g();gb.children[sel].focus()}});
+gq.oninput=g;g();
+var T=[["Site survey",0,18,"Task 1"],["Fabrication",12,40,"Task 2"],["Install",44,30,"Task 3"],["Commissioning",70,24,"Task 4"]],gt=document.getElementById('gt');
+T.forEach(function(t){var r=document.createElement('div');r.className='gr';r.innerHTML='<span>'+t[0]+'</span><div class="tr"><button class="bar" style="left:'+t[1]+'%;width:'+t[2]+'%" aria-label="'+t[0]+'"></button></div>';r.querySelector('button').onclick=function(){document.getElementById('gt-out').textContent='Opening record: '+t[0]+' ('+t[3]+')'};gt.appendChild(r)});
+var ht=document.getElementById('ht');for(var i=0;i<56;i++){(function(i){var v=((i*37+5)%11+1)/12,b=document.createElement('button');b.style.opacity=.2+v*.8;b.setAttribute('aria-label','Day '+(i+1));b.onclick=function(){document.getElementById('ht-out').textContent='Day '+(i+1)+': '+Math.round(v*40)+' orders, '+Math.round(v*9)+' late.'};ht.appendChild(b)})(i)}
+var dz=document.getElementById('dz'),dzf=document.getElementById('dzf'),dl=document.getElementById('dzl');
+function add(fs){[].forEach.call(fs,function(f){var li=document.createElement('li');li.textContent=f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)';dl.appendChild(li)})}
+dz.onclick=function(){dzf.click()};dz.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();dzf.click()}};dzf.onchange=function(){add(dzf.files)};
+['dragenter','dragover'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.add('over')})});
+['dragleave','drop'].forEach(function(n){dz.addEventListener(n,function(e){e.preventDefault();dz.classList.remove('over')})});
+dz.addEventListener('drop',function(e){add(e.dataTransfer.files)});
+})();
+</script>
+</body></html>
