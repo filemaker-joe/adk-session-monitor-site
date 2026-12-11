@@ -18,7 +18,6 @@ os.chdir(OUT)
 pages = []
 for f in glob.glob("**/*.html", recursive=True):
     s = open(f).read()
-    s = s.replace("https://adk.worldcloud.com", HOST)
     stub = 'http-equiv="refresh"' in s
     keep = "keep-noindex" in s
     if not stub and not keep:
