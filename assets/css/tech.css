@@ -82,3 +82,6 @@
 .steps li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;margin-bottom:10px;border:1px solid #dde4ed;border-radius:12px;background:#fff}
 .steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:#0f2742;color:#fff;display:grid;place-items:center;font-weight:700}
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr}.pull{font-size:1.2rem}}
+
+.callout.dl{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 22px}
+.callout.dl .btn{flex:none}

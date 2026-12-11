@@ -73,6 +73,7 @@
 
 <section>
   <div class="container article">
+    <div class="callout dl"><div><strong>Free download: the filemaker-ddl-annotations skill</strong><p>Public on our GitHub repository. Drop it into your ADK project's <code>.claude/skills</code> folder. macOS only, for now.</p></div><a class="btn btn-primary" href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">Get the skill on GitHub</a></div>
     <div class="stats">
       <div><b>166</b><span>fields annotated</span></div>
       <div><b>14</b><span>tables</span></div>
@@ -140,7 +141,7 @@
     <div class="callout key"><strong>The only place FileMaker accepts an annotation is Manage Database.</strong><p>So we automated Manage Database.</p></div>
 
     <h2 id="skill">The skill: what it does and how it works</h2>
-    <p>The skill, <code>filemaker-ddl-annotations</code>, is a Claude skill that lives in your ADK project and is used from Claude Code. It sets two things for every field, in one pass: the DDL annotation and the display name. Annotation text and display names come from a tab-separated file, one row per field, so a person can review every word before anything is written. The text does not depend on what is in the Comment box. Comments are written separately with the ADK command line tool.</p>
+    <p>The skill, <code>filemaker-ddl-annotations</code>, is a Claude skill that lives in your ADK project and is used from Claude Code. <a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">Download it from GitHub</a>. It sets two things for every field, in one pass: the DDL annotation and the display name. Annotation text and display names come from a tab-separated file, one row per field, so a person can review every word before anything is written. The text does not depend on what is in the Comment box. Comments are written separately with the ADK command line tool.</p>
     <h3>The steps</h3>
     <ol class="steps">
       <li><strong>Build the text.</strong> Generator scripts read the schema, relationships and script bodies, and produce one row per field: table, field, annotation and display name. They apply the rules above, so Claude drafts the text and a person approves it.</li>
@@ -203,7 +204,7 @@
         <h2>Want your FileMaker file ready for AI?</h2>
         <p>We can review how your fields are described and fill in the gaps, with every word approved by your team first.</p>
       </div>
-      <a href="consulting.html" class="btn btn-primary">Get set up with our help</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" class="btn btn-primary" target="_blank" rel="noopener">Download the skill</a><a href="consulting.html" class="btn btn-ghost-light">Get set up with our help</a></div>
     </div>
   </div>
 </section>
