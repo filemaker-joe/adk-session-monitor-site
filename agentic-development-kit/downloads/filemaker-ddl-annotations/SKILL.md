@@ -10,7 +10,7 @@ Sets two things per field, in Manage Database > field > Advanced:
 1. **DDL annotation** ("Add annotation in Data Definition Language"). Read back with `FieldAnnotation ( file ; "TableOccurrence::field" )`. It is what an LLM sees through `GetTableDDL`.
 2. **Display name**: the `fm_common` key of the "Customize field display names" calculation. Used for export column headers, so keep it short.
 
-Proven on Flexlink_Quill_27_DEV (166 fields, 14 tables, 2026-12-11).
+Proven on a production solution (166 fields, 14 tables, 2026-12-11).
 
 ## Why UI scripting
 
@@ -46,7 +46,7 @@ Four tab-separated columns, no header, one row per field:
 - Valid values for value-listed or fixed-set fields (Status, Type, Boolean "1 and 0"). Note case where it matters. Mark values taken from data as "observed in the data, to confirm".
 - Do not annotate summary fields (the table gets only annotated fields in its DDL once any field has one).
 - Deprecated fields: "Deprecated, do not use."
-- **Redact credentials.** If a field's original comment contains a password or key, replace it with a pointer ("a default value exists in the original field comment; not repeated here"). This was needed for INSP_PASSWORD.
+- **Redact credentials.** If a field's original comment contains a password or key, replace it with a pointer ("a default value exists in the original field comment; not repeated here"). This was needed for API_PASSWORD.
 - Infer purposes carefully. Flag inferred ones for the user to confirm; never invent facts.
 
 ### Display name rules
@@ -58,7 +58,7 @@ Four tab-separated columns, no header, one row per field:
 
 ### Generating the TSV
 
-`scripts/build_ddl_annotations.example.py` and `scripts/build_field_comments.example.py` are the Flexlink generators, kept as worked examples. They read a field and relationship dump (`filemaker` CLI `read:field` with `detail`, `read:relation`) plus script bodies, and hold project dictionaries (readable names, synonyms, purposes). Copy and adapt; the dictionaries are project-specific.
+`scripts/build_ddl_annotations.example.py` and `scripts/build_field_comments.example.py` are generators from that project, kept as worked examples. They read a field and relationship dump (`filemaker` CLI `read:field` with `detail`, `read:relation`) plus script bodies, and hold project dictionaries (readable names, synonyms, purposes). Copy and adapt; the dictionaries are project-specific.
 
 ## Procedure
 
@@ -97,4 +97,4 @@ Window argument is the file name as in the window title ("Manage Database for â€
 - With no annotations at all, fields with a comment appear in the DDL with the comment text.
 - Annotation compat is FileMaker 26.0.1 and later.
 - Messages/MessageTemplates Status data can hold stray trailing carriage returns; note them, do not fix them in this task.
-- Comments (a separate task) are written with the CLI: `update:field` with `table`, `name`, `comment`. Dry-run with `--dry-run`, apply with `--abort-on-error`, verify with a fresh-process `read:field`. Comment format used on Flexlink: `Name: <readable name>. Usage: Layouts: ... Scripts: ... Synonyms: ... Key: Primary key | Foreign key to X | Not a key (global)`.
+- Comments (a separate task) are written with the CLI: `update:field` with `table`, `name`, `comment`. Dry-run with `--dry-run`, apply with `--abort-on-error`, verify with a fresh-process `read:field`. Comment format used on that project: `Name: <readable name>. Usage: Layouts: ... Scripts: ... Synonyms: ... Key: Primary key | Foreign key to X | Not a key (global)`.

@@ -15,7 +15,7 @@ from purposes import M            # {(table, field): (purpose, inferred_flag)}
 ENTITY = {"Messages": "message", "MessageAttachments": "message attachment", "MessageRecipients": "message recipient",
           "MessageTemplates": "message template", "MessageTemplateTags": "template tag", "TemplateAttachments": "template attachment",
           "MessageViews": "message view", "Message_Types": "message type", "Videos": "help video", "User_prefs": "user preference",
-          "Interface": "interface", "INSP_INTEGRATION": "INSP integration", "QuillPixelLog": "pixel log entry", "ADK": "ADK"}
+          "Interface": "interface", "API_INTEGRATION": "API integration", "TrackingLog": "pixel log entry", "ADK": "ADK"}
 # valid values: list = fixed values seen in the data (observed, to confirm); "fk-title" = titles of the related type rows
 VALID = {("Messages", "Status"): ["Draft", "Sent", "Failed"], ("MessageTemplates", "Status"): ["Draft"],
          ("MessageRecipients", "Type"): ["To", "CC", "BCC"],
@@ -36,7 +36,7 @@ for j in jl(os.path.join(IN, "fields_detail.ndjson")):
             fields.append(f)
 ana = {(r["table"], r["field"]): r for r in json.load(open(os.path.join(IN, "analysis.json")))["fields"]}
 REN = {("Interface","gMessageTemplateID"),("Interface","Plant City"),("MessageAttachments","ContainerBase64"),
-       ("User_prefs","SignatureHTML"),("QuillPixelLog","LogTime"),("QuillPixelLog","ForwardedFor"),("QuillPixelLog","Quarey")}
+       ("User_prefs","SignatureHTML"),("TrackingLog","LogTime"),("TrackingLog","ForwardedFor"),("TrackingLog","Quarey")}
 P = "DEPRECATED_2026_12_10_"
 def old_name(t, n):  # current name -> name used in the purposes / analysis files
     if n.startswith(P):
@@ -102,11 +102,11 @@ for f in sorted(fields, key=lambda f: (f["table"]["name"], f["position"])):
         if c: parts.append(c)
     rows.append((t, n, " ".join(x if x.endswith((".", ")")) else x + "." for x in parts)))
 
-open(os.path.join(HERE, "Flexlink_Quill_ddl_annotations_v2_DRAFT.tsv"), "w").write("\n".join("\t".join(r) for r in rows) + "\n")
+open(os.path.join(HERE, "Example_ddl_annotations_v2_DRAFT.tsv"), "w").write("\n".join("\t".join(r) for r in rows) + "\n")
 rep = ["# DDL annotations v2: review report (DRAFT)", "", f"{len(rows)} fields annotated, {len(unannotated)} left unannotated (summary fields).", "",
        f"Primary keys found ({len(pk)}): " + ", ".join(f"{t}::{n}" for t, n in sorted(pk)), "",
        "## Foreign keys", ""] + [f"- {t}::{n} -> {', '.join(sorted(set(v)))}" for (t, n), v in sorted(fk.items())] + \
       ["", "## Needs a person", ""] + [f"- {t}::{n}: {why}" for t, n, why in review] + \
       ["", "## Data issue", "", "- Messages::Status holds a value 'Sent' followed by a carriage return in the DEV data, next to a clean 'Sent'."]
-open(os.path.join(HERE, "Flexlink_Quill_ddl_annotations_v2_review_DRAFT.md"), "w").write("\n".join(rep) + "\n")
+open(os.path.join(HERE, "Example_ddl_annotations_v2_review_DRAFT.md"), "w").write("\n".join(rep) + "\n")
 print(len(rows), "annotated;", len(pk), "primary keys;", len(fk), "foreign keys;", len(review), "to review")

@@ -2,14 +2,14 @@
 """Builds the new Comment for every field: human-readable name, usage, synonyms, key status.
 Format (one line): Name: <readable name>. Usage: <layouts and scripts>. Synonyms: <list>. Key: <status>.
 Inputs: audit/ddl_inputs/ (analysis.json, fields_detail.ndjson, relations.ndjson) and the scripts read in
-the scratchpad (scripts.json). Output: Flexlink_Quill_field_comments_DRAFT.tsv, a dry-run ops file and a review page.
+the scratchpad (scripts.json). Output: Example_field_comments_DRAFT.tsv, a dry-run ops file and a review page.
 Draft only; nothing here writes to a FileMaker file. Run: python3 -I build_field_comments.py"""
 import json, re, os, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); IN = os.path.join(HERE, "ddl_inputs")
 SCRIPTS = "/private/tmp/claude-501/s/282550028581/scratchpad/audit/scripts.json"
 P = "DEPRECATED_2026_12_10_"
 REN = {("Interface","gMessageTemplateID"),("Interface","Plant City"),("MessageAttachments","ContainerBase64"),
-       ("User_prefs","SignatureHTML"),("QuillPixelLog","LogTime"),("QuillPixelLog","ForwardedFor"),("QuillPixelLog","Quarey")}
+       ("User_prefs","SignatureHTML"),("TrackingLog","LogTime"),("TrackingLog","ForwardedFor"),("TrackingLog","Quarey")}
 
 # readable names: only where splitting the field name would not read well (also fixes spelling in names)
 HUMAN = {"MessageUUID":"Message ID","MessageRecepiantUUID":"Message Recipient ID","AttachmentUUID":"Attachment ID","VideoUUID":"Video ID",
@@ -29,9 +29,9 @@ HUMAN = {"MessageUUID":"Message ID","MessageRecepiantUUID":"Message Recipient ID
  "IconBase64":"Icon (Base64 Text)","Size_KB":"Size In KB","DateCreation":"Date Added","UserID":"Added By Account","Containter":"Video File",
  "FowardedFor":"Forwarded For","ViewedTStamp":"Viewed Timestamp","IPAddress":"IP Address","UserAgent":"User Agent","ISP":"Internet Provider",
  "LogLineKey":"Log Line Key","DateActivated":"Date Activated","DateModified":"Last Login Date","ExtendedPrivs":"Extended Privileges",
- "MessageCOUNTsql":"Message Count (SQL)","AppName":"App Name","gMessageTemplateID":"Selected Message Template ID (global)","Plant City":"Plant City","COMMENT":"Comment","SOLUTION_ID":"Solution ID","INSP_ADDRESS":"INSP Address",
- "INSP_FILE_NAME":"INSP File Name","PARAMS":"Parameters","LAST_ERROR":"Last Error","LAST_ERROR_MESSAGE":"Last Error Message",
- "GENERATE_LOCALLY":"Generate Locally","INSP_PASSWORD":"INSP Password","Script Parameter":"Script Parameter","ActivityLog":"Activity Log",
+ "MessageCOUNTsql":"Message Count (SQL)","AppName":"App Name","gMessageTemplateID":"Selected Message Template ID (global)","Plant City":"Plant City","COMMENT":"Comment","SOLUTION_ID":"Solution ID","API_ADDRESS":"API Address",
+ "API_FILE_NAME":"API File Name","PARAMS":"Parameters","LAST_ERROR":"Last Error","LAST_ERROR_MESSAGE":"Last Error Message",
+ "GENERATE_LOCALLY":"Generate Locally","API_PASSWORD":"API Password","Script Parameter":"Script Parameter","ActivityLog":"Activity Log",
  "body":"Body","Uses":"Uses Count","Views":"Views Count","Constant":"Constant (relationship key)","Container":"File"}
 # synonyms: suggestions a person should confirm
 SYN = {"MessageUUID":"message key, message identifier","subject":"title, heading, topic","body":"content, message text, text","from":"sender, sender address, reply-to",
@@ -60,9 +60,9 @@ SYN.update({
  "Script Parameter":"send parameter, script option","PrintScriptname":"print script, print routine","IconBase64":"icon text, base64 icon",
  "AttachmentUUID":"attachment key, file id","DateCreation":"date added, upload date","UserID":"added by, uploaded by",
  "MessageRecepiantUUID":"recipient key, recipient id","ValidBoolean":"valid address, passed validation","ValidErrorResponse":"validation error, check error",
- "ValidConfidence":"validation score, confidence","COMMENT":"note, remark","SOLUTION_ID":"solution number, INSP solution","INSP_ADDRESS":"INSP host, INSP server",
- "INSP_FILE_NAME":"INSP file, file name","PARAMS":"parameters, arguments","LAST_ERROR":"error code, last error number","LAST_ERROR_MESSAGE":"error text, last failure",
- "GENERATE_LOCALLY":"local generation, use local","INSP_PASSWORD":"INSP secret, login password","ScriptIDmk_used":"script id, linked script",
+ "ValidConfidence":"validation score, confidence","COMMENT":"note, remark","SOLUTION_ID":"solution number, API solution","API_ADDRESS":"API host, API server",
+ "API_FILE_NAME":"API file, file name","PARAMS":"parameters, arguments","LAST_ERROR":"error code, last error number","LAST_ERROR_MESSAGE":"error text, last failure",
+ "GENERATE_LOCALLY":"local generation, use local","API_PASSWORD":"API secret, login password","ScriptIDmk_used":"script id, linked script",
  "SampleJSONblock":"sample block, example block","SampleJSONfull":"sample data, full example","VideoUUID":"video key, video id","Containter":"video, movie file, clip",
  "AccountGroup":"privilege group, role","AynomousBoolean":"anonymous default, hide sender default","DateActivated":"signup date, first login",
  "DateModified":"last login, last seen","ExtendedPrivs":"extended privilege, permissions","MessageCOUNTsql":"message total, message count",
@@ -133,11 +133,11 @@ for r in ana:
         else: keyst = "Not a key"
         text = f"Name: {hn}. Usage: {usage.strip()} Synonyms: {syn}. Key: {keyst}."
     rows.append((t, c, text))
-open(os.path.join(HERE, "Flexlink_Quill_field_comments_DRAFT.tsv"), "w").write("\n".join("\t".join(x) for x in rows) + "\n")
-with open(os.path.join(HERE, "Flexlink_Quill_field_comments_DRAFT.ndjson"), "w") as o:
+open(os.path.join(HERE, "Example_field_comments_DRAFT.tsv"), "w").write("\n".join("\t".join(x) for x in rows) + "\n")
+with open(os.path.join(HERE, "Example_field_comments_DRAFT.ndjson"), "w") as o:
     for t, c, text in rows: o.write(json.dumps({"op": "update:field", "table": t, "name": c, "comment": text}) + "\n")
 rep = ["# Field comments (new format): review report (DRAFT)", "", f"{len(rows)} comments. Format: Name, Usage, Synonyms, Key.", "",
        "Synonyms are suggestions from the field name and role; confirm them. Usage lists layouts and scripts that reference the field by name.", "",
        "## Needs a person", ""] + [f"- {t}::{c}: {why}" for t, c, why in review]
-open(os.path.join(HERE, "Flexlink_Quill_field_comments_review_DRAFT.md"), "w").write("\n".join(rep) + "\n")
+open(os.path.join(HERE, "Example_field_comments_review_DRAFT.md"), "w").write("\n".join(rep) + "\n")
 print(len(rows), "comments;", len(review), "need synonyms")
