@@ -88,3 +88,6 @@
 
 .article pre{background:#0f2742;color:#e6eefb;border-radius:10px;padding:12px 14px;overflow-x:auto;margin:10px 0 4px;font-size:.85rem;line-height:1.5}
 .article pre code{background:none;color:inherit;padding:0;word-break:normal;white-space:pre}
+
+.fig{margin:26px 0;text-align:center}.fig svg{width:100%;height:auto;max-width:760px}.fig figcaption{font-size:.88rem;color:#5a6f86;margin-top:6px}
+.btn-sm{padding:8px 16px;font-size:.9rem}

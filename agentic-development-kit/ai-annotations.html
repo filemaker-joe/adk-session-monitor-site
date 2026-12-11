@@ -99,7 +99,7 @@
     </ul>
     <h3>Install it</h3>
     <ol class="steps">
-      <li><strong>Download.</strong> Open the <a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">skill folder on GitHub</a>. To fetch it from Terminal, clone the repository:
+      <li><strong>Download.</strong> Get the <a href="downloads/filemaker-ddl-annotations.zip" download>zip from this page</a> and unzip it. Or open the <a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">skill folder on GitHub</a>. To fetch it from Terminal, clone the repository:
         <pre><code>git clone --depth 1 --branch audit-annotations-and-comments https://github.com/filemaker-joe/FM_annotate.git</code></pre></li>
       <li><strong>Copy the skill into your ADK project.</strong> The folder you want is <code>.claude/skills/filemaker-ddl-annotations</code>. Copy it into the same place in your project, replacing the path below with your own:
         <pre><code>mkdir -p "/path/to/your-adk-project/.claude/skills"
@@ -110,11 +110,41 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
       <li><strong>Check the dialog setting.</strong> If you use FM Loupe, turn off its cancel-unknown-dialogs setting for the run, then turn it back on afterwards. See the limits below.</li>
       <li><strong>Try it on a copy.</strong> Open a copy of your file in FileMaker Pro, then ask Claude Code: <em>"Use the filemaker-ddl-annotations skill to annotate the fields in this file. Start with a dry run."</em> Review the text it proposes before anything is written.</li>
     </ol>
+    <h3>What is in the download</h3>
+    <p>The skill is four files. You can download each one from this page, or get them all in one zip that unpacks into the right folder structure.</p>
+    <p><a class="btn btn-primary btn-sm" href="downloads/filemaker-ddl-annotations.zip" download>Download all four files (zip)</a></p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>File</th><th>What it does</th><th>Links</th></tr></thead>
+      <tbody>
+        <tr><td><code>SKILL.md</code></td><td>The skill itself. It tells Claude when to use it, the prerequisites, the annotation and display-name rules, the dry-run and write procedure, and how to verify.</td><td><a href="downloads/filemaker-ddl-annotations/SKILL.md" download>Download</a> &middot; <a href="https://github.com/filemaker-joe/FM_annotate/blob/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations/SKILL.md" target="_blank" rel="noopener">GitHub</a></td></tr>
+        <tr><td><code>scripts/annotate_fast.applescript</code></td><td>The script that drives Manage Database through macOS accessibility. It has a dry-run mode that reports what it would set, and a write mode that sets the annotation and display name for each field.</td><td><a href="downloads/filemaker-ddl-annotations/scripts/annotate_fast.applescript" download>Download</a> &middot; <a href="https://github.com/filemaker-joe/FM_annotate/blob/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations/scripts/annotate_fast.applescript" target="_blank" rel="noopener">GitHub</a></td></tr>
+        <tr><td><code>scripts/build_ddl_annotations.example.py</code></td><td>A worked example of a generator that turns a schema dump into the tab-separated file of annotations and display names. Written for one solution, so adapt it to yours.</td><td><a href="downloads/filemaker-ddl-annotations/scripts/build_ddl_annotations.example.py" download>Download</a> &middot; <a href="https://github.com/filemaker-joe/FM_annotate/blob/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations/scripts/build_ddl_annotations.example.py" target="_blank" rel="noopener">GitHub</a></td></tr>
+        <tr><td><code>scripts/build_field_comments.example.py</code></td><td>A worked example of a generator for field comments, with synonyms and key notes. Also written for one solution, so adapt it to yours.</td><td><a href="downloads/filemaker-ddl-annotations/scripts/build_field_comments.example.py" download>Download</a> &middot; <a href="https://github.com/filemaker-joe/FM_annotate/blob/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations/scripts/build_field_comments.example.py" target="_blank" rel="noopener">GitHub</a></td></tr>
+      </tbody>
+    </table></div>
     <div class="callout warn"><strong>Always start on a copy</strong><p>Run the skill on a copy of your file first, take a verified backup before touching the real one, and keep your hands off FileMaker while it runs. The skill starts with a dry run and saves nothing until you click OK once at the end.</p></div>
 
     <h2 id="why">Why metadata matters now</h2>
     <p>An AI tool working on a FileMaker file cannot see your business. It sees names, types and whatever text you left in the file. Field names are short and often historical: <code>AynomousBoolean</code>, <code>MessageCOUNTsql</code>, <code>xxx gMessageUUID</code>. The person who built the file knows what they mean. The AI does not.</p>
     <p>When an AI reads a file's structure it works from the data definition language, or DDL: a text listing of tables and fields. FileMaker 26 can attach a note to each field in that listing. Whatever you put there is read every time the AI looks at the table. Whatever you leave blank is inferred.</p>
+
+    <figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-labelledby="f1t f1d"><title id="f1t">How an AI reads a field, without and with notes</title><desc id="f1d">Without a note the AI sees only the field name Status and guesses. With an annotation it reads the purpose and valid values and writes correct queries.</desc>
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a6f86"/></marker></defs>
+<rect x="10" y="10" width="350" height="230" rx="16" fill="#f6f7f9" stroke="#c9d2de"/>
+<text x="30" y="40" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="16" fill="#0f2742">Without notes</text>
+<rect x="30" y="56" width="140" height="44" rx="8" fill="#fff" stroke="#b9c7d8"/><text x="46" y="84" font-family="Inter,sans-serif" font-size="14" fill="#0f2742">Status (text)</text>
+<path d="M174 78 H214" stroke="#5a6f86" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="256" cy="78" r="30" fill="#0f2742"/><text x="256" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#fff">AI</text>
+<text x="30" y="140" font-family="Inter,sans-serif" font-size="14" fill="#47607a">Guesses: "sent"? "Sent"? "Done"?</text>
+<rect x="30" y="156" width="300" height="64" rx="8" fill="#fdebd9"/><text x="44" y="182" font-family="Inter,sans-serif" font-size="13" fill="#8a4a0b">Wrong value, wrong join, wrong field,</text><text x="44" y="202" font-family="Inter,sans-serif" font-size="13" fill="#8a4a0b">retired field still in use.</text>
+<rect x="400" y="10" width="350" height="230" rx="16" fill="#eefaf8" stroke="#9bdcd3"/>
+<text x="420" y="40" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="16" fill="#0f2742">With notes</text>
+<rect x="420" y="56" width="190" height="62" rx="8" fill="#fff" stroke="#1fb6a7"/><text x="434" y="78" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#0f2742">Status (text)</text><text x="434" y="98" font-family="Inter,sans-serif" font-size="11.5" fill="#47607a">Valid values: Draft, Sent,</text><text x="434" y="112" font-family="Inter,sans-serif" font-size="11.5" fill="#47607a">Failed. Title case.</text>
+<path d="M614 86 H644" stroke="#5a6f86" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="686" cy="86" r="30" fill="#0f2742"/><text x="686" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#fff">AI</text>
+<text x="420" y="150" font-family="Inter,sans-serif" font-size="14" fill="#47607a">Reads the facts, then writes the query.</text>
+<rect x="420" y="166" width="310" height="54" rx="8" fill="#d5f3ee"/><text x="434" y="190" font-family="Inter,sans-serif" font-size="13" fill="#0b5d52">Right value, right join, right field,</text><text x="434" y="208" font-family="Inter,sans-serif" font-size="13" fill="#0b5d52">deprecated fields avoided.</text>
+</svg><figcaption>The same AI and the same prompt. The only difference is what you wrote in the file.</figcaption></figure>
 
     <h3>What goes wrong without it</h3>
     <ul class="list-check">
@@ -136,6 +166,21 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
         <tr><td><strong>Display name</strong></td><td>Advanced, Customize field display names, Specify.</td><td>Exports and table views, as column headers.</td><td>A short plain label. Letters, digits and spaces only.</td></tr>
       </tbody>
     </table></div>
+    <figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-labelledby="f2t"><title id="f2t">Three kinds of field metadata and who reads each</title>
+<g font-family="Inter,sans-serif">
+<rect x="10" y="10" width="236" height="190" rx="14" fill="#edf2fc" stroke="#aebfe3"/><text x="28" y="40" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="16" fill="#0f2742">Comment</text>
+<text x="28" y="66" font-size="13" fill="#47607a">Set in Manage Database.</text><text x="28" y="84" font-size="13" fill="#47607a">ADK can set it too.</text>
+<rect x="28" y="110" width="200" height="30" rx="15" fill="#fff" stroke="#aebfe3"/><text x="128" y="130" text-anchor="middle" font-size="13" fill="#0f2742">Read by people</text>
+<text x="28" y="168" font-size="12" fill="#5a6f86">Short human note</text>
+<rect x="262" y="10" width="236" height="190" rx="14" fill="#eefaf8" stroke="#9bdcd3"/><text x="280" y="40" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="16" fill="#0f2742">DDL annotation</text>
+<text x="280" y="66" font-size="13" fill="#47607a">Advanced, in Manage Database.</text><text x="280" y="84" font-size="13" fill="#47607a">ADK cannot set it.</text>
+<rect x="280" y="110" width="200" height="30" rx="15" fill="#1fb6a7"/><text x="380" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Read by AI</text>
+<text x="280" y="168" font-size="12" fill="#5a6f86">Purpose, keys, valid values</text>
+<rect x="514" y="10" width="236" height="190" rx="14" fill="#fdf3e6" stroke="#ecc79a"/><text x="532" y="40" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="16" fill="#0f2742">Display name</text>
+<text x="532" y="66" font-size="13" fill="#47607a">Advanced, Customize names.</text><text x="532" y="84" font-size="13" fill="#47607a">ADK cannot set it.</text>
+<rect x="532" y="110" width="200" height="30" rx="15" fill="#fff" stroke="#ecc79a"/><text x="632" y="130" text-anchor="middle" font-size="13" fill="#0f2742">Export column headers</text>
+<text x="532" y="168" font-size="12" fill="#5a6f86">Short plain label</text></g>
+</svg><figcaption>Three kinds of metadata, and who reads each one.</figcaption></figure>
     <div class="callout key"><strong>Two rules that decide how you annotate</strong><p>Two behaviours from the Claris documentation shape how you use these. First, once any field in a table has an annotation, only annotated fields appear in that table's DDL. A half-annotated table hides the rest from the AI. Annotate every field you want it to see. Second, in a table with no annotations at all, fields that have a comment appear in the DDL with the comment text. Annotations need FileMaker 26.0.1 or later.</p></div>
 
     <h2 id="good">What good annotation text looks like</h2>
@@ -167,6 +212,8 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
     <h2 id="skill">The skill: what it does and how it works</h2>
     <p>The skill, <code>filemaker-ddl-annotations</code>, is a Claude skill that lives in your ADK project and is used from Claude Code. <a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">Download it from GitHub</a>. It sets two things for every field, in one pass: the DDL annotation and the display name. Annotation text and display names come from a tab-separated file, one row per field, so a person can review every word before anything is written. The text does not depend on what is in the Comment box. Comments are written separately with the ADK command line tool.</p>
     <h3>The steps</h3>
+    <figure class="fig"><svg viewBox="0 0 760 125" role="img" aria-labelledby="f3t"><title id="f3t">The seven steps from building the text to verifying the result</title><line x1="77" y1="48" x2="141" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="55" cy="48" r="22" fill="#0f2742"/><text x="55" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">1</text><text x="55" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Build</text><text x="55" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">the text</text><line x1="185" y1="48" x2="249" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="163" cy="48" r="22" fill="#0f2742"/><text x="163" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">2</text><text x="163" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Review</text><line x1="293" y1="48" x2="357" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="271" cy="48" r="22" fill="#0f2742"/><text x="271" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">3</text><text x="271" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Dry-run</text><line x1="401" y1="48" x2="465" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="379" cy="48" r="22" fill="#0f2742"/><text x="379" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">4</text><text x="379" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Back</text><text x="379" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">up, try a copy</text><line x1="509" y1="48" x2="573" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="487" cy="48" r="22" fill="#0f2742"/><text x="487" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">5</text><text x="487" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Write</text><line x1="617" y1="48" x2="681" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="595" cy="48" r="22" fill="#0f2742"/><text x="595" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">6</text><text x="595" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Commit once</text><circle cx="703" cy="48" r="22" fill="#0f2742"/><text x="703" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">7</text><text x="703" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Verify</text></svg><figcaption>Nothing is saved until step 6, and a person approves the text at step 2.</figcaption></figure>
+
     <ol class="steps">
       <li><strong>Build the text.</strong> Generator scripts read the schema, relationships and script bodies, and produce one row per field: table, field, annotation and display name. They apply the rules above, so Claude drafts the text and a person approves it.</li>
       <li><strong>Review.</strong> A person reads the file. Inferred purposes are marked "to confirm". Display names are checked for length and plain characters.</li>
