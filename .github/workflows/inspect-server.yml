@@ -18,5 +18,5 @@ jobs:
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
           USER_: ${{ secrets.DEPLOY_USER }}
-        timeout-minutes: 3
+        timeout-minutes: 5
         run: ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 -o ServerAliveInterval=10 "$USER_@$HOST" 'bash -s' < scripts/inspect-server.sh
