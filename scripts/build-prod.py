@@ -20,7 +20,8 @@ for f in glob.glob("**/*.html", recursive=True):
     s = open(f).read()
     s = s.replace("https://adk.worldcloud.com", HOST)
     stub = 'http-equiv="refresh"' in s
-    if not stub:
+    keep = "keep-noindex" in s
+    if not stub and not keep:
         s = re.sub(r'<meta name="robots" content="noindex, follow">\n?', "", s)
         pages.append(f)
     open(f, "w").write(s)
