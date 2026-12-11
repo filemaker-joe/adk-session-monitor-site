@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comments and annotations in FileMaker 26: why AI works better when they are filled in | worldcloud</title>
+<meta name="description" content="FileMaker 26 lets you describe every field in plain words, and AI tools read those words. What field comments, DDL annotations and display names do, and how we fill them in at scale.">
+<link rel="canonical" href="https://adk.worldcloud.com/agentic-development-kit/ai-annotations.html">
+<meta name="robots" content="noindex, follow">
+<meta property="og:url" content="https://adk.worldcloud.com/agentic-development-kit/ai-annotations.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="worldcloud">
+<meta property="og:title" content="Comments and annotations in FileMaker 26: why AI works better when they are filled in | worldcloud">
+<meta property="og:description" content="FileMaker 26 lets you describe every field in plain words, and AI tools read those words. What field comments, DDL annotations and display names do, and how we fill them in at scale.">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/tech.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "worldcloud",
+  "url": "https://adk.worldcloud.com/",
+  "logo": "https://adk.worldcloud.com/assets/img/logo-mark.svg",
+  "description": "FileMaker hosting and consulting since 1998.",
+  "foundingDate": "1998"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="../index.html" class="logo">
+      <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+      worldcloud
+    </a>
+    <ul class="nav-links">
+      <li><a href="../hosting/index.html">Hosting</a></li>
+      <li><a href="../consulting/index.html">Consulting</a></li>
+      <li class="dropdown">
+        <a href="index.html">Claris ADK</a>
+        <div class="dropdown-panel">
+          <a href="index.html">Overview<small>What the toolkit is and why it matters</small></a>
+          <a href="ai-annotations.html">For FileMaker Developers<small>Where it fits in your build process</small></a>
+          <a href="for-businesses.html">For Business Owners<small>What changes for your team</small></a>
+          <a href="consulting.html">Get Set Up With Our Help<small>Readiness reviews &amp; implementation</small></a>
+        </div>
+      </li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../client-hub/index.html">Client Hub</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="../client-hub/index.html" class="btn btn-outline btn-sm">Client Hub</a>
+      <a href="../contact/index.html" class="btn btn-primary btn-sm">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Claris Agentic Development Kit for FileMaker</a> / Comments and annotations</div>
+    <div class="eyebrow new">New ADK Claude skill</div>
+    <h1>Comments and annotations in FileMaker 26: why AI works better when they are filled in</h1>
+    <p style="max-width:62ch; font-size:1.05rem;">A white paper and a new Claude skill for FileMaker ADK projects. Prepared by Joe King, worldcloud, December 2026.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container article">
+    <h2>Summary</h2>
+    <p>FileMaker 26 lets you describe every field in plain words, and AI tools read those words. A field called Status tells an AI nothing. A field called Status with the note "valid values are Draft, Sent and Failed" tells it exactly what it may write. Where a field has no description, the AI guesses. Guesses turn into wrong queries, wrong scripts and wrong exports.</p>
+    <p>Three kinds of metadata do this work: field comments, DDL annotations and display names. The tools that ship with the FileMaker Agentic Development Kit (ADK) can set comments. They cannot set annotations. We wrote a new Claude skill for ADK projects, <code>filemaker-ddl-annotations</code>, that fills in all three for every field in a file. We used it on a production solution: 166 fields in 14 tables.</p>
+    <p>The skill runs on macOS only, for now. This paper explains why the metadata matters, what each kind does, why ADK cannot set annotations, and how the skill does the job.</p>
+
+    <h2>Why metadata matters now</h2>
+    <p>An AI tool working on a FileMaker file cannot see your business. It sees names, types and whatever text you left in the file. Field names are short and often historical: <code>AynomousBoolean</code>, <code>MessageCOUNTsql</code>, <code>xxx gMessageUUID</code>. The person who built the file knows what they mean. The AI does not.</p>
+    <p>When an AI reads a file's structure it works from the data definition language, or DDL: a text listing of tables and fields. FileMaker 26 can attach a note to each field in that listing. Whatever you put there is read every time the AI looks at the table. Whatever you leave blank is inferred.</p>
+
+    <h3>What goes wrong without it</h3>
+    <ul class="list-check">
+      <li><strong>Wrong joins.</strong> The AI cannot tell which key links which table, so it invents a join or picks the wrong field.</li>
+      <li><strong>Wrong values.</strong> It searches for "sent" when the data holds "Sent", or tries a value that does not exist.</li>
+      <li><strong>Wrong fields.</strong> Two tables each have a Type field. With no note, the AI picks one.</li>
+      <li><strong>Retired fields in use.</strong> A deprecated field looks the same as a live one.</li>
+      <li><strong>Weak exports.</strong> Column headers come out as raw field names.</li>
+    </ul>
+    <p>Filled-in metadata removes these guesses. It is the same AI and the same prompt, working from facts instead of inference. We have not benchmarked the size of the improvement. The mechanism is simple: the AI reads what you wrote.</p>
+
+    <h2>Three kinds of metadata</h2>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Kind</th><th>Where you set it</th><th>Who reads it</th><th>What to put there</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Comment</strong></td><td>Manage Database, Comment box. ADK can also set it.</td><td>People in Manage Database. The DDL shows it when no annotations exist.</td><td>A short human note. Our convention: readable name, usage, synonyms and key status.</td></tr>
+        <tr><td><strong>DDL annotation</strong></td><td>Manage Database, field, Advanced. No command line or plug-in route.</td><td>AI and any tool that reads the DDL. The <code>FieldAnnotation</code> function returns it.</td><td>What the field holds, its keys, valid values, case and status.</td></tr>
+        <tr><td><strong>Display name</strong></td><td>Advanced, Customize field display names, Specify.</td><td>Exports and table views, as column headers.</td><td>A short plain label. Letters, digits and spaces only.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Two behaviours from the Claris documentation shape how you use these. First, once any field in a table has an annotation, only annotated fields appear in that table's DDL. A half-annotated table hides the rest from the AI. Annotate every field you want it to see. Second, in a table with no annotations at all, fields that have a comment appear in the DDL with the comment text. Annotations need FileMaker 26.0.1 or later.</p>
+
+    <h2>What good annotation text looks like</h2>
+    <p>FileMaker's own guidance on annotation content is a good checklist: the purpose of the field, primary and foreign keys, fields that share a name, case sensitivity, valid values, and a note that summary fields are left unannotated. We turned that into rules our tool follows.</p>
+    <ul class="list-check">
+      <li><strong>Purpose.</strong> Say what the field holds, in plain words.</li>
+      <li><strong>Primary key.</strong> "Primary key that uniquely identifies a message record." We use FileMaker's criteria: the primary key flag, a serial number or a <code>Get ( UUID )</code> auto-enter.</li>
+      <li><strong>Foreign key.</strong> "Foreign key for one-to-many relationship with the Messages table." Taken from equal-join relationships only.</li>
+      <li><strong>Same-named fields.</strong> Prefix with the table: "In MessageRecipients: to, CC or BCC." Housekeeping fields such as creation time stay unprefixed.</li>
+      <li><strong>Valid values and case.</strong> List them. Say when case matters. Mark values read from data as "observed in the data, to confirm".</li>
+      <li><strong>Deprecated fields.</strong> "Deprecated, do not use."</li>
+      <li><strong>Secrets.</strong> Never copy a password or key into an annotation. If a field's old comment holds one, point to it instead.</li>
+    </ul>
+    <p>A real example, the Status field in a Messages table:</p>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Version</th><th>What the AI reads</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Before</strong></td><td>Status, text field. Nothing else.</td></tr>
+        <tr><td><strong>After</strong></td><td>In Messages: message status, for example Draft, Failed. Default is a constant. Valid values are Draft, Sent and Failed (observed in the data, to confirm). Case matters: values are in title case.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>The gap: ADK cannot set annotations</h2>
+    <p>The <code>filemaker</code> command line tool in ADK sets a field's comment with the <code>update:field</code> operation. That operation has no annotation key. Before building anything, we tried three other routes.</p>
+    <ul class="list-check">
+      <li><strong>XML patch.</strong> Export the file as XML, add annotations, apply with FMUpgradeTool. The tool reports the patch as applied, then silently leaves the annotations out. A re-export showed none of the 166 had landed.</li>
+      <li><strong>MBS plug-in.</strong> It can select a field in an open Manage Database window. It has no function that writes an annotation.</li>
+      <li><strong>By hand.</strong> This works, but it is several clicks per field, and a real solution has hundreds of fields.</li>
+    </ul>
+    <p>The only place FileMaker accepts an annotation is Manage Database. So we automated Manage Database.</p>
+
+    <h2>The skill: what it does and how it works</h2>
+    <p>The skill, <code>filemaker-ddl-annotations</code>, is a Claude skill that lives in your ADK project and is used from Claude Code. It sets two things for every field, in one pass: the DDL annotation and the display name. Annotation text and display names come from a tab-separated file, one row per field, so a person can review every word before anything is written. The text does not depend on what is in the Comment box. Comments are written separately with the ADK command line tool.</p>
+    <h3>The steps</h3>
+    <ol class="steps">
+      <li><strong>Build the text.</strong> Generator scripts read the schema, relationships and script bodies, and produce one row per field: table, field, annotation and display name. They apply the rules above, so Claude drafts the text and a person approves it.</li>
+      <li><strong>Review.</strong> A person reads the file. Inferred purposes are marked "to confirm". Display names are checked for length and plain characters.</li>
+      <li><strong>Dry-run.</strong> The script walks every field and reports what it would set, without changing anything. Counts must match the file. No field may be skipped.</li>
+      <li><strong>Back up and try on a copy.</strong> The first run goes on a scratch copy of the file. For the real file we take a verified copy while it is closed.</li>
+      <li><strong>Write.</strong> The script drives Manage Database through macOS accessibility. For each field it selects the row, opens Advanced, sets the annotation, ticks Customize field display names, opens Specify and replaces only the readable-name entry of the display-name calculation. It then closes each window.</li>
+      <li><strong>Commit once.</strong> The script leaves Manage Database open. One click on OK at the end saves every change. If any step fails, the run stops and the changes are cancelled.</li>
+      <li><strong>Verify.</strong> We read annotations back with the <code>FieldAnnotation</code> function and read the display-name calculation back from the dialog.</li>
+    </ol>
+    <h3>Why it is safe to run</h3>
+    <ul class="list-check">
+      <li>Dry-run first, always, and counts must match before anything is written.</li>
+      <li>Nothing is saved until the single OK at the end. An error means Cancel, and the file is unchanged.</li>
+      <li>It works only on the open file the operator names. Related files are not touched.</li>
+      <li>It never reads, stores or sends a password. The operator signs in; the script only sets text.</li>
+      <li>Every output is a draft for review. A person approves the text before the real file is changed.</li>
+    </ul>
+    <p><strong>Speed.</strong> The skill sets about one field every three and a half seconds, mostly time FileMaker spends opening its own windows. A 166-field file takes under ten minutes.</p>
+
+    <h2>Requirements and limits</h2>
+    <ul class="list-check">
+      <li><strong>macOS only, for now.</strong> The skill drives FileMaker Pro through Apple's System Events accessibility interface. There is no Windows version yet.</li>
+      <li><strong>Accessibility permission.</strong> The app running the script needs it in System Settings.</li>
+      <li><strong>Dialog auto-cancel must be off.</strong> FM Loupe's cancel-unknown-dialogs setting closes Manage Database about three and a half seconds after it opens. With it on, runs fail at random. It is a security setting, so the operator turns it off and back on.</li>
+      <li><strong>Hands off during a run.</strong> Clicking in FileMaker while the script runs breaks it.</li>
+      <li><strong>It depends on FileMaker's window layout.</strong> A FileMaker update could change the dialogs. Re-test after upgrades.</li>
+      <li><strong>Bad text misleads.</strong> A wrong annotation does more harm than a blank one. Review matters more than speed.</li>
+    </ul>
+
+    <h2>Results on a production solution</h2>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Item</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fields covered</strong></td><td>166 fields in 14 tables. The dry-run matched every field with none skipped.</td></tr>
+        <tr><td><strong>DDL annotations</strong></td><td>Written and committed in one Manage Database session. The <code>FieldAnnotation</code> function and the file's DDL returned the new text.</td></tr>
+        <tr><td><strong>Display names</strong></td><td>Written for all 166 fields. A read-back of a sample field showed only the readable-name entry set.</td></tr>
+        <tr><td><strong>Field comments</strong></td><td>166 comments written with the ADK command line tool: 166 succeeded, 0 errors.</td></tr>
+        <tr><td><strong>Safety</strong></td><td>Verified backup taken first. A default password found in an old comment was kept out of the annotation text.</td></tr>
+      </tbody>
+    </table></div>
+    <p>We have not yet measured how much better an AI performs on the annotated file. That comparison is the next step.</p>
+
+    <h2>Next steps</h2>
+    <ul class="list-check">
+      <li>Run the skill on the other FileMaker files in the solution.</li>
+      <li>Measure AI answers on the same questions before and after annotation.</li>
+      <li>Re-run the skill when the schema changes, so new fields are never left blank.</li>
+      <li>Ask Claris to add an annotation key to the command line tool, which would make this skill unnecessary.</li>
+      <li>Build a Windows version.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Want your FileMaker file ready for AI?</h2>
+        <p>We can review how your fields are described and fill in the gaps, with every word approved by your team first.</p>
+      </div>
+      <a href="consulting.html" class="btn btn-primary">Get set up with our help</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="../index.html" class="logo logo-light">
+          <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+          worldcloud
+        </a>
+        <p style="margin-top:14px; max-width:32ch;">FileMaker hosting and consulting since 1998.</p>
+      </div>
+      <div>
+        <h4>Hosting</h4>
+        <ul>
+          <li><a href="../hosting/index.html">Plans &amp; Pricing</a></li>
+          <li><a href="../hosting/index.html#migration">Free Migration</a></li>
+          <li><a href="../hosting/index.html#faq">Hosting FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Consulting</h4>
+        <ul>
+          <li><a href="../consulting/index.html">Services</a></li>
+          <li><a href="../consulting/index.html#process">Our Process</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Claris ADK</h4>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="for-developers.html">For Developers</a></li>
+          <li><a href="for-businesses.html">For Businesses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../client-hub/index.html">Client Hub</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 1998–2026 worldcloud. All rights reserved.</span>
+      <span>Founded 1998 · FileMaker Developer Conference speakers, presenters &amp; exhibitors</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
