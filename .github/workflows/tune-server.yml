@@ -27,7 +27,7 @@ jobs:
           HOST: ${{ secrets.DEPLOY_HOST }}
           USER_: ${{ secrets.DEPLOY_USER }}
           MODE: ${{ inputs.mode }}
-        timeout-minutes: 5
+        timeout-minutes: 8
         run: |
           scp -i ~/.ssh/deploy_key -o ConnectTimeout=30 scripts/tune-nginx.sh "$USER_@$HOST:/tmp/tune-nginx.sh"
-          ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 -o ServerAliveInterval=10 "$USER_@$HOST" "timeout 120 bash /tmp/tune-nginx.sh $MODE </dev/null"
+          ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 -o ServerAliveInterval=10 "$USER_@$HOST" "timeout 300 bash /tmp/tune-nginx.sh $MODE </dev/null"
