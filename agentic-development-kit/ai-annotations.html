@@ -81,12 +81,36 @@
       <div><b>&lt;10 min</b><span>for the whole file</span></div>
     </div>
     <nav class="toc" aria-label="On this page"><strong>On this page</strong>
-      <a href="#summary">Summary</a><a href="#why">Why metadata matters</a><a href="#kinds">Three kinds of metadata</a><a href="#good">What good text looks like</a><a href="#gap">The ADK gap</a><a href="#skill">The skill</a><a href="#limits">Requirements and limits</a><a href="#results">Results</a><a href="#next">Next steps</a>
+      <a href="#summary">Summary</a><a href="#install">Download and install</a><a href="#why">Why metadata matters</a><a href="#kinds">Three kinds of metadata</a><a href="#good">What good text looks like</a><a href="#gap">The ADK gap</a><a href="#skill">The skill</a><a href="#limits">Requirements and limits</a><a href="#results">Results</a><a href="#next">Next steps</a>
     </nav>
     <h2 id="summary">Summary</h2>
     <p>FileMaker 26 lets you describe every field in plain words, and AI tools read those words. A field called Status tells an AI nothing. A field called Status with the note "valid values are Draft, Sent and Failed" tells it exactly what it may write. Where a field has no description, the AI guesses. Guesses turn into wrong queries, wrong scripts and wrong exports.</p>
     <p>Three kinds of metadata do this work: field comments, DDL annotations and display names. The tools that ship with the FileMaker Agentic Development Kit (ADK) can set comments. They cannot set annotations. We wrote a new Claude skill for ADK projects, <code>filemaker-ddl-annotations</code>, that fills in all three for every field in a file. We used it on a production solution: 166 fields in 14 tables.</p>
     <p>The skill runs on macOS only, for now. This paper explains why the metadata matters, what each kind does, why ADK cannot set annotations, and how the skill does the job.</p>
+
+    <h2 id="install">Download and install</h2>
+    <p>The skill is a folder of files that Claude Code reads from your ADK project. Installing it means copying that folder into the project. It takes a few minutes.</p>
+    <h3>Before you start</h3>
+    <ul class="list-check">
+      <li>A Mac. The skill drives FileMaker Pro through macOS accessibility, so it does not run on Windows yet.</li>
+      <li>FileMaker Pro 26.0.1 or later, because DDL annotations need it.</li>
+      <li>An ADK project with Claude Code, and a Full Access account on the file you want to annotate.</li>
+      <li>Git, or a way to download a folder from GitHub.</li>
+    </ul>
+    <h3>Install it</h3>
+    <ol class="steps">
+      <li><strong>Download.</strong> Open the <a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">skill folder on GitHub</a>. To fetch it from Terminal, clone the repository:
+        <pre><code>git clone --depth 1 --branch audit-annotations-and-comments https://github.com/filemaker-joe/FM_annotate.git</code></pre></li>
+      <li><strong>Copy the skill into your ADK project.</strong> The folder you want is <code>.claude/skills/filemaker-ddl-annotations</code>. Copy it into the same place in your project, replacing the path below with your own:
+        <pre><code>mkdir -p "/path/to/your-adk-project/.claude/skills"
+cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-project/.claude/skills/"</code></pre>
+        To make it available in every project instead, copy it to <code>~/.claude/skills/</code>.</li>
+      <li><strong>Restart Claude Code</strong> in that project so it picks up the new skill.</li>
+      <li><strong>Allow accessibility control.</strong> In System Settings, Privacy and Security, Accessibility, turn on the app that runs the script, for example Terminal or the Claude app.</li>
+      <li><strong>Check the dialog setting.</strong> If you use FM Loupe, turn off its cancel-unknown-dialogs setting for the run, then turn it back on afterwards. See the limits below.</li>
+      <li><strong>Try it on a copy.</strong> Open a copy of your file in FileMaker Pro, then ask Claude Code: <em>"Use the filemaker-ddl-annotations skill to annotate the fields in this file. Start with a dry run."</em> Review the text it proposes before anything is written.</li>
+    </ol>
+    <div class="callout warn"><strong>Always start on a copy</strong><p>Run the skill on a copy of your file first, take a verified backup before touching the real one, and keep your hands off FileMaker while it runs. The skill starts with a dry run and saves nothing until you click OK once at the end.</p></div>
 
     <h2 id="why">Why metadata matters now</h2>
     <p>An AI tool working on a FileMaker file cannot see your business. It sees names, types and whatever text you left in the file. Field names are short and often historical: <code>AynomousBoolean</code>, <code>MessageCOUNTsql</code>, <code>xxx gMessageUUID</code>. The person who built the file knows what they mean. The AI does not.</p>
