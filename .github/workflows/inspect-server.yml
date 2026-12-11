@@ -1,0 +1,30 @@
+name: Inspect server web config (read-only)
+on:
+  workflow_dispatch:
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 20 -H "$HOST" >> ~/.ssh/known_hosts
+      - name: Read nginx settings (no changes)
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 "$USER_@$HOST" 'bash -s' <<'REMOTE'
+          NG="/opt/FileMaker/FileMaker Server/NginxServer"
+          echo "== dirs"; ls "$NG" "$NG/conf" 2>&1 | head -40
+          echo "== gzip / cache / include lines in conf"
+          grep -rnE "gzip|brotli|expires|Cache-Control|add_header|include|location|root " "$NG/conf/fms_nginx.conf" 2>&1 | head -60
+          echo "== other conf files"; ls -la "$NG/conf" 2>&1 | head -30
+          echo "== nginx process"; ps aux | grep -i "[n]ginx" | head -6
+          echo "== FileMaker version"; ls "/opt/FileMaker/FileMaker Server" 2>&1 | head -20
+          echo "== system nginx binary / fms nginx binary"; ls "$NG/sbin" 2>&1; which nginx 2>&1
+REMOTE
