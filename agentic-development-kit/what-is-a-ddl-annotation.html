@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is a FileMaker DDL annotation? | worldcloud</title>
+<meta name="description" content="A DDL annotation is a note on a FileMaker 26 field that AI tools read. What it is, where to set it, what to write, and how to do it for every field.">
+<link rel="canonical" href="https://worldcloud.com/agentic-development-kit/what-is-a-ddl-annotation.html">
+<meta property="og:url" content="https://worldcloud.com/agentic-development-kit/what-is-a-ddl-annotation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="worldcloud">
+<meta property="og:title" content="What is a FileMaker DDL annotation? | worldcloud">
+<meta property="og:description" content="A DDL annotation is a note on a FileMaker 26 field that AI tools read. What it is, where to set it, what to write, and how to do it for every field.">
+<meta property="og:image" content="https://worldcloud.com/assets/img/og-annotations.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://worldcloud.com/assets/img/og-annotations.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/tech.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "worldcloud",
+  "url": "https://worldcloud.com/",
+  "logo": "https://worldcloud.com/assets/img/logo-mark.svg",
+  "description": "FileMaker hosting and consulting since 1998.",
+  "foundingDate": "1998"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "What is a FileMaker DDL annotation?",
+ "description": "A DDL annotation is a note on a FileMaker 26 field that AI tools read. What it is, where to set it, what to write, and how to do it for every field.",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Joe King"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "worldcloud"
+ },
+ "mainEntityOfPage": "https://worldcloud.com/agentic-development-kit/what-is-a-ddl-annotation.html"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="../index.html" class="logo">
+      <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+      worldcloud
+    </a>
+    <ul class="nav-links">
+      <li><a href="../hosting/index.html">Hosting</a></li>
+      <li><a href="../consulting/index.html">Consulting</a></li>
+      <li class="dropdown">
+        <a href="index.html">Claris ADK</a>
+        <div class="dropdown-panel">
+          <a href="index.html">Overview<small>What the toolkit is and why it matters</small></a>
+          <a href="for-developers.html">For FileMaker Developers<small>Where it fits in your build process</small></a>
+          <a href="for-businesses.html">For Business Owners<small>What changes for your team</small></a>
+          <a href="ai-annotations.html">AI-Ready Field Metadata<small>Comments and annotations white paper</small></a>
+          <a href="what-is-a-ddl-annotation.html">Get Set Up With Our Help<small>Readiness reviews &amp; implementation</small></a>
+        </div>
+      </li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../client-hub/index.html">Client Hub</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="../client-hub/index.html" class="btn btn-outline btn-sm">Client Hub</a>
+      <a href="../contact/index.html" class="btn btn-primary btn-sm">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Claris Agentic Development Kit for FileMaker</a> / What is a DDL annotation?</div>
+    <div class="eyebrow">Explainer</div>
+    <h1>What is a FileMaker DDL annotation?</h1>
+    <p class="updated">Last updated <time datetime="2026-12-11">December 11, 2026</time></p>
+  </div>
+</div>
+
+<section>
+  <div class="container article">
+    <p class="pull">A DDL annotation is a note on a field that AI tools read every time they look at the table.</p>
+    <h2>The short answer</h2>
+    <p>In FileMaker 26, a DDL annotation is a plain-words description you attach to a field in Manage Database. DDL stands for data definition language: the text listing of tables and fields that AI tools read when they look at your file's structure. Whatever you put in an annotation appears in that listing next to the field. Whatever you leave blank, the AI has to guess.</p>
+    <h2>Why it matters</h2>
+    <p>A field called Status tells an AI nothing. A field called Status with the annotation "valid values are Draft, Sent and Failed" tells it exactly what it may write. Without notes, AI tools make wrong joins, search for the wrong values, pick the wrong one of two same-named fields and use retired fields as if they were live.</p>
+    <div class="ba">
+      <div class="ba-card before"><span class="ba-tag">Before</span><p>Status, text field. Nothing else.</p></div>
+      <div class="ba-card after"><span class="ba-tag">After</span><p>In Messages: message status, for example Draft, Failed. Valid values are Draft, Sent and Failed. Case matters: values are in title case.</p></div>
+    </div>
+    <h2>Where you set it and where you read it</h2>
+    <ul class="list-check">
+      <li><strong>Set it</strong> in Manage Database: open the field, choose Advanced, and add the annotation. It needs FileMaker 26.0.1 or later.</li>
+      <li><strong>Read it</strong> with the <code>FieldAnnotation</code> function, or through the table's DDL, which is what AI tools see.</li>
+    </ul>
+    <div class="callout key"><strong>One behaviour to know</strong><p>Once any field in a table has an annotation, only annotated fields appear in that table's DDL. A half-annotated table hides the rest from the AI, so annotate every field you want it to see.</p></div>
+    <h2>Annotation, comment and display name</h2>
+    <p>These are three different things. A <strong>comment</strong> is a short note for people in Manage Database. A <strong>DDL annotation</strong> is what AI tools and anything that reads the DDL see. A <strong>display name</strong> is the column header used in exports and table views. The Claris Agentic Development Kit can set comments but not annotations.</p>
+    <h2>What to write in an annotation</h2>
+    <ul class="list-check">
+      <li>What the field holds, in plain words.</li>
+      <li>Whether it is a primary key or a foreign key, and what it relates to.</li>
+      <li>Which table it belongs to, when another table has a field with the same name.</li>
+      <li>Valid values, and whether case matters.</li>
+      <li>"Deprecated, do not use" for retired fields.</li>
+      <li>Never a password or key.</li>
+    </ul>
+    <h2>Doing it for every field</h2>
+    <p>Setting annotations by hand is several clicks per field, and a real solution has hundreds of fields. We wrote a free Claude skill that builds the text from your schema, lets a person review every word, and writes it all in one Manage Database session. Read the full <a href="ai-annotations.html">white paper</a>, with install steps and the download.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Want help putting this to work?</h2><p>We teach FileMaker and set teams up for ADK. A short call tells us what fits.</p></div>
+      <a href="consulting.html" class="btn btn-primary">Get set up with our help</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="../index.html" class="logo logo-light">
+          <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+          worldcloud
+        </a>
+        <p style="margin-top:14px; max-width:32ch;">FileMaker hosting and consulting since 1998.</p>
+      </div>
+      <div>
+        <h4>Hosting</h4>
+        <ul>
+          <li><a href="../hosting/index.html">Plans &amp; Pricing</a></li>
+          <li><a href="../hosting/index.html#migration">Free Migration</a></li>
+          <li><a href="../hosting/index.html#faq">Hosting FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Consulting</h4>
+        <ul>
+          <li><a href="../consulting/index.html">Services</a></li>
+          <li><a href="../consulting/index.html#process">Our Process</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Claris ADK</h4>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="for-developers.html">For Developers</a></li>
+          <li><a href="for-businesses.html">For Businesses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../client-hub/index.html">Client Hub</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 1998–2026 worldcloud. All rights reserved.</span>
+      <span>Founded 1998 · FileMaker Developer Conference speakers, presenters &amp; exhibitors</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

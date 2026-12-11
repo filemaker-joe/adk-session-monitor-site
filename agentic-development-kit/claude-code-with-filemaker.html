@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Using Claude Code with FileMaker through ADK | worldcloud</title>
+<meta name="description" content="How AI coding agents like Claude Code work on FileMaker files through the Agentic Development Kit, what can go wrong, and habits that keep it safe.">
+<link rel="canonical" href="https://worldcloud.com/agentic-development-kit/claude-code-with-filemaker.html">
+<meta property="og:url" content="https://worldcloud.com/agentic-development-kit/claude-code-with-filemaker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="worldcloud">
+<meta property="og:title" content="Using Claude Code with FileMaker through ADK | worldcloud">
+<meta property="og:description" content="How AI coding agents like Claude Code work on FileMaker files through the Agentic Development Kit, what can go wrong, and habits that keep it safe.">
+<meta property="og:image" content="https://worldcloud.com/assets/img/og-annotations.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://worldcloud.com/assets/img/og-annotations.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/tech.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "worldcloud",
+  "url": "https://worldcloud.com/",
+  "logo": "https://worldcloud.com/assets/img/logo-mark.svg",
+  "description": "FileMaker hosting and consulting since 1998.",
+  "foundingDate": "1998"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Using Claude Code with FileMaker through ADK",
+ "description": "How AI coding agents like Claude Code work on FileMaker files through the Agentic Development Kit, what can go wrong, and habits that keep it safe.",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Joe King"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "worldcloud"
+ },
+ "mainEntityOfPage": "https://worldcloud.com/agentic-development-kit/claude-code-with-filemaker.html"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="../index.html" class="logo">
+      <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+      worldcloud
+    </a>
+    <ul class="nav-links">
+      <li><a href="../hosting/index.html">Hosting</a></li>
+      <li><a href="../consulting/index.html">Consulting</a></li>
+      <li class="dropdown">
+        <a href="index.html">Claris ADK</a>
+        <div class="dropdown-panel">
+          <a href="index.html">Overview<small>What the toolkit is and why it matters</small></a>
+          <a href="for-developers.html">For FileMaker Developers<small>Where it fits in your build process</small></a>
+          <a href="for-businesses.html">For Business Owners<small>What changes for your team</small></a>
+          <a href="ai-annotations.html">AI-Ready Field Metadata<small>Comments and annotations white paper</small></a>
+          <a href="claude-code-with-filemaker.html">Get Set Up With Our Help<small>Readiness reviews &amp; implementation</small></a>
+        </div>
+      </li>
+      <li><a href="../about/index.html">About</a></li>
+      <li><a href="../client-hub/index.html">Client Hub</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="../client-hub/index.html" class="btn btn-outline btn-sm">Client Hub</a>
+      <a href="../contact/index.html" class="btn btn-primary btn-sm">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Claris Agentic Development Kit for FileMaker</a> / Claude Code with FileMaker</div>
+    <div class="eyebrow">Guide</div>
+    <h1>Using Claude Code with FileMaker through ADK</h1>
+    <p class="updated">Last updated <time datetime="2026-12-11">December 11, 2026</time></p>
+  </div>
+</div>
+
+<section>
+  <div class="container article">
+    <h2>What ADK lets an agent do</h2>
+    <p>Claris describes the Agentic Development Kit as a way for AI coding agents such as Claude Code, Cursor and Codex to work directly on a FileMaker file's schema, layouts, scripts and calculations. A developer preview opened in December 2026, and Claris plans general availability in early 2027. See <a href="https://www.claris.com/filemaker/agentic-development/" target="_blank" rel="noopener">Claris's overview</a> for the details.</p>
+    <h2>What sits between the agent and your file</h2>
+    <p>When Claude Code works on a FileMaker file, a few local programs carry its requests: the <code>adk</code> command line, the <code>adk mcp</code> server, and FileMaker Pro itself. If any one of them hangs, the agent goes quiet and cannot tell you which. A sign-in dialog hidden behind another window does the same thing.</p>
+    <div class="callout info"><strong>When the agent goes quiet</strong><p>Our free <a href="../adk-session-monitor/index.html">ADK Session Monitor</a> for Mac lists every ADK process, marks each Healthy, Warning, Stuck or Dead, and lets you stop the ones that hang. There is also an article on <a href="../adk-session-monitor/claude-code-not-responding-filemaker-adk.html">what to do when Claude Code stops responding with FileMaker ADK</a>.</p></div>
+    <h2>Give the agent facts, not guesses</h2>
+    <p>An agent working on your file sees names, types and whatever text you left in it. Field names are short and often historical, so it guesses what they mean. Describing every field fixes that. Our white paper on <a href="ai-annotations.html">FileMaker 26 field annotations</a> explains how, and includes a free Claude skill that writes the annotations for you. For the basics, see <a href="what-is-a-ddl-annotation.html">what a DDL annotation is</a>.</p>
+    <h2>Habits that keep it safe</h2>
+    <ul class="list-check">
+      <li>Work on a copy of the file first, and take a verified backup before you touch the real one.</li>
+      <li>Review every change the agent makes. It can build something that runs correctly and does the wrong thing.</li>
+      <li>Do a dry run before any bulk change, where the tool allows one.</li>
+      <li>Keep passwords and keys out of anything the agent reads.</li>
+    </ul>
+    <h2>Where to go next</h2>
+    <p>See <a href="demo.html">what you can do with ADK</a> in five short demos, read how it <a href="for-developers.html">fits into a developer's build process</a>, or <a href="consulting.html">get set up with our help</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Want help putting this to work?</h2><p>We teach FileMaker and set teams up for ADK. A short call tells us what fits.</p></div>
+      <a href="consulting.html" class="btn btn-primary">Get set up with our help</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="../index.html" class="logo logo-light">
+          <img src="../assets/img/logo-mark.svg" alt="" width="30" height="30" class="logo-mark">
+          worldcloud
+        </a>
+        <p style="margin-top:14px; max-width:32ch;">FileMaker hosting and consulting since 1998.</p>
+      </div>
+      <div>
+        <h4>Hosting</h4>
+        <ul>
+          <li><a href="../hosting/index.html">Plans &amp; Pricing</a></li>
+          <li><a href="../hosting/index.html#migration">Free Migration</a></li>
+          <li><a href="../hosting/index.html#faq">Hosting FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Consulting</h4>
+        <ul>
+          <li><a href="../consulting/index.html">Services</a></li>
+          <li><a href="../consulting/index.html#process">Our Process</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Claris ADK</h4>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="for-developers.html">For Developers</a></li>
+          <li><a href="for-businesses.html">For Businesses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../client-hub/index.html">Client Hub</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 1998–2026 worldcloud. All rights reserved.</span>
+      <span>Founded 1998 · FileMaker Developer Conference speakers, presenters &amp; exhibitors</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
