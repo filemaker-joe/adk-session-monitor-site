@@ -1,10 +1,8 @@
 #!/bin/bash
 # Read-only: prints web server settings. Changes nothing.
-NG="/opt/FileMaker/FileMaker Server/NginxServer"
-echo "== dirs"; ls "$NG" "$NG/conf" 2>&1 | head -40
-echo "== gzip / cache / include / location lines in fms_nginx.conf"
-grep -nE "gzip|brotli|expires|Cache-Control|add_header|include|location|root " "$NG/conf/fms_nginx.conf" 2>&1 | head -80
-echo "== conf dir"; ls -la "$NG/conf" 2>&1 | head -30
-echo "== nginx processes"; ps aux | grep -i "[n]ginx" | head -6
-echo "== FileMaker Server dir"; ls "/opt/FileMaker/FileMaker Server" 2>&1 | head -20
-echo "== binaries"; ls "$NG/sbin" 2>&1; which nginx 2>&1
+F="/opt/FileMaker/FileMaker Server/NginxServer/conf/fms_nginx.conf"
+echo "== lines 1-60"; sed -n 1,60p "$F"
+echo "== lines 100-160"; sed -n 100,160p "$F"
+echo "== lines 325-345"; sed -n 325,345p "$F"
+echo "== diff vs Sep backup"; diff "$F.bak" "$F" | head -40
+echo "== is FileMaker restarting config? stat"; stat -c '%y %U' "$F"
