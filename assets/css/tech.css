@@ -28,7 +28,7 @@
 @media(max-width:860px){.hero::before{opacity:.5;background-size:auto 70%}}
 
 /* home slider */
-.slider-section{padding:56px 0}
+.slider-section{padding:28px 0 8px}
 .slider{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(700px 360px at 92% 0%,rgba(63,212,196,.30),transparent 70%),linear-gradient(120deg,#050f24,var(--navy-800));color:#fff;min-height:330px}
 .slider::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,15,36,.92) 35%,rgba(5,15,36,0) 80%),url(../img/hero-globe.svg) right center/auto 260% no-repeat;opacity:.55;pointer-events:none}
 .slides{position:relative;z-index:1;display:grid}
