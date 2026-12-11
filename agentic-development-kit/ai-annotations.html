@@ -73,12 +73,21 @@
 
 <section>
   <div class="container article">
-    <h2>Summary</h2>
+    <div class="stats">
+      <div><b>166</b><span>fields annotated</span></div>
+      <div><b>14</b><span>tables</span></div>
+      <div><b>0</b><span>errors writing comments</span></div>
+      <div><b>&lt;10 min</b><span>for the whole file</span></div>
+    </div>
+    <nav class="toc" aria-label="On this page"><strong>On this page</strong>
+      <a href="#summary">Summary</a><a href="#why">Why metadata matters</a><a href="#kinds">Three kinds of metadata</a><a href="#good">What good text looks like</a><a href="#gap">The ADK gap</a><a href="#skill">The skill</a><a href="#limits">Requirements and limits</a><a href="#results">Results</a><a href="#next">Next steps</a>
+    </nav>
+    <h2 id="summary">Summary</h2>
     <p>FileMaker 26 lets you describe every field in plain words, and AI tools read those words. A field called Status tells an AI nothing. A field called Status with the note "valid values are Draft, Sent and Failed" tells it exactly what it may write. Where a field has no description, the AI guesses. Guesses turn into wrong queries, wrong scripts and wrong exports.</p>
     <p>Three kinds of metadata do this work: field comments, DDL annotations and display names. The tools that ship with the FileMaker Agentic Development Kit (ADK) can set comments. They cannot set annotations. We wrote a new Claude skill for ADK projects, <code>filemaker-ddl-annotations</code>, that fills in all three for every field in a file. We used it on a production solution: 166 fields in 14 tables.</p>
     <p>The skill runs on macOS only, for now. This paper explains why the metadata matters, what each kind does, why ADK cannot set annotations, and how the skill does the job.</p>
 
-    <h2>Why metadata matters now</h2>
+    <h2 id="why">Why metadata matters now</h2>
     <p>An AI tool working on a FileMaker file cannot see your business. It sees names, types and whatever text you left in the file. Field names are short and often historical: <code>AynomousBoolean</code>, <code>MessageCOUNTsql</code>, <code>xxx gMessageUUID</code>. The person who built the file knows what they mean. The AI does not.</p>
     <p>When an AI reads a file's structure it works from the data definition language, or DDL: a text listing of tables and fields. FileMaker 26 can attach a note to each field in that listing. Whatever you put there is read every time the AI looks at the table. Whatever you leave blank is inferred.</p>
 
@@ -90,9 +99,10 @@
       <li><strong>Retired fields in use.</strong> A deprecated field looks the same as a live one.</li>
       <li><strong>Weak exports.</strong> Column headers come out as raw field names.</li>
     </ul>
+    <p class="pull">Same AI, same prompt. Facts instead of inference.</p>
     <p>Filled-in metadata removes these guesses. It is the same AI and the same prompt, working from facts instead of inference. We have not benchmarked the size of the improvement. The mechanism is simple: the AI reads what you wrote.</p>
 
-    <h2>Three kinds of metadata</h2>
+    <h2 id="kinds">Three kinds of metadata</h2>
     <div class="table-wrap"><table class="data-table">
       <thead><tr><th>Kind</th><th>Where you set it</th><th>Who reads it</th><th>What to put there</th></tr></thead>
       <tbody>
@@ -101,9 +111,9 @@
         <tr><td><strong>Display name</strong></td><td>Advanced, Customize field display names, Specify.</td><td>Exports and table views, as column headers.</td><td>A short plain label. Letters, digits and spaces only.</td></tr>
       </tbody>
     </table></div>
-    <p>Two behaviours from the Claris documentation shape how you use these. First, once any field in a table has an annotation, only annotated fields appear in that table's DDL. A half-annotated table hides the rest from the AI. Annotate every field you want it to see. Second, in a table with no annotations at all, fields that have a comment appear in the DDL with the comment text. Annotations need FileMaker 26.0.1 or later.</p>
+    <div class="callout key"><strong>Two rules that decide how you annotate</strong><p>Two behaviours from the Claris documentation shape how you use these. First, once any field in a table has an annotation, only annotated fields appear in that table's DDL. A half-annotated table hides the rest from the AI. Annotate every field you want it to see. Second, in a table with no annotations at all, fields that have a comment appear in the DDL with the comment text. Annotations need FileMaker 26.0.1 or later.</p></div>
 
-    <h2>What good annotation text looks like</h2>
+    <h2 id="good">What good annotation text looks like</h2>
     <p>FileMaker's own guidance on annotation content is a good checklist: the purpose of the field, primary and foreign keys, fields that share a name, case sensitivity, valid values, and a note that summary fields are left unannotated. We turned that into rules our tool follows.</p>
     <ul class="list-check">
       <li><strong>Purpose.</strong> Say what the field holds, in plain words.</li>
@@ -115,24 +125,21 @@
       <li><strong>Secrets.</strong> Never copy a password or key into an annotation. If a field's old comment holds one, point to it instead.</li>
     </ul>
     <p>A real example, the Status field in a Messages table:</p>
-    <div class="table-wrap"><table class="data-table">
-      <thead><tr><th>Version</th><th>What the AI reads</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Before</strong></td><td>Status, text field. Nothing else.</td></tr>
-        <tr><td><strong>After</strong></td><td>In Messages: message status, for example Draft, Failed. Default is a constant. Valid values are Draft, Sent and Failed (observed in the data, to confirm). Case matters: values are in title case.</td></tr>
-      </tbody>
-    </table></div>
+    <div class="ba">
+      <div class="ba-card before"><span class="ba-tag">Before</span><p>Status, text field. Nothing else.</p></div>
+      <div class="ba-card after"><span class="ba-tag">After</span><p>In Messages: message status, for example Draft, Failed. Default is a constant. Valid values are Draft, Sent and Failed (observed in the data, to confirm). Case matters: values are in title case.</p></div>
+    </div>
 
-    <h2>The gap: ADK cannot set annotations</h2>
+    <h2 id="gap">The gap: ADK cannot set annotations</h2>
     <p>The <code>filemaker</code> command line tool in ADK sets a field's comment with the <code>update:field</code> operation. That operation has no annotation key. Before building anything, we tried three other routes.</p>
     <ul class="list-check">
       <li><strong>XML patch.</strong> Export the file as XML, add annotations, apply with FMUpgradeTool. The tool reports the patch as applied, then silently leaves the annotations out. A re-export showed none of the 166 had landed.</li>
       <li><strong>MBS plug-in.</strong> It can select a field in an open Manage Database window. It has no function that writes an annotation.</li>
       <li><strong>By hand.</strong> This works, but it is several clicks per field, and a real solution has hundreds of fields.</li>
     </ul>
-    <p>The only place FileMaker accepts an annotation is Manage Database. So we automated Manage Database.</p>
+    <div class="callout key"><strong>The only place FileMaker accepts an annotation is Manage Database.</strong><p>So we automated Manage Database.</p></div>
 
-    <h2>The skill: what it does and how it works</h2>
+    <h2 id="skill">The skill: what it does and how it works</h2>
     <p>The skill, <code>filemaker-ddl-annotations</code>, is a Claude skill that lives in your ADK project and is used from Claude Code. It sets two things for every field, in one pass: the DDL annotation and the display name. Annotation text and display names come from a tab-separated file, one row per field, so a person can review every word before anything is written. The text does not depend on what is in the Comment box. Comments are written separately with the ADK command line tool.</p>
     <h3>The steps</h3>
     <ol class="steps">
@@ -152,9 +159,9 @@
       <li>It never reads, stores or sends a password. The operator signs in; the script only sets text.</li>
       <li>Every output is a draft for review. A person approves the text before the real file is changed.</li>
     </ul>
-    <p><strong>Speed.</strong> The skill sets about one field every three and a half seconds, mostly time FileMaker spends opening its own windows. A 166-field file takes under ten minutes.</p>
+    <div class="callout info"><strong>Speed</strong><p>The skill sets about one field every three and a half seconds, mostly time FileMaker spends opening its own windows. A 166-field file takes under ten minutes.</p></div>
 
-    <h2>Requirements and limits</h2>
+    <h2 id="limits">Requirements and limits</h2>
     <ul class="list-check">
       <li><strong>macOS only, for now.</strong> The skill drives FileMaker Pro through Apple's System Events accessibility interface. There is no Windows version yet.</li>
       <li><strong>Accessibility permission.</strong> The app running the script needs it in System Settings.</li>
@@ -163,8 +170,9 @@
       <li><strong>It depends on FileMaker's window layout.</strong> A FileMaker update could change the dialogs. Re-test after upgrades.</li>
       <li><strong>Bad text misleads.</strong> A wrong annotation does more harm than a blank one. Review matters more than speed.</li>
     </ul>
+    <div class="callout warn"><strong>Review matters more than speed</strong><p>A wrong annotation does more harm than a blank one. A person approves every word before the real file changes.</p></div>
 
-    <h2>Results on a production solution</h2>
+    <h2 id="results">Results on a production solution</h2>
     <div class="table-wrap"><table class="data-table">
       <thead><tr><th>Item</th><th>Result</th></tr></thead>
       <tbody>
@@ -175,9 +183,9 @@
         <tr><td><strong>Safety</strong></td><td>Verified backup taken first. A default password found in an old comment was kept out of the annotation text.</td></tr>
       </tbody>
     </table></div>
-    <p>We have not yet measured how much better an AI performs on the annotated file. That comparison is the next step.</p>
+    <div class="callout warn"><strong>Not yet measured</strong><p>We have not yet measured how much better an AI performs on the annotated file. That comparison is the next step.</p></div>
 
-    <h2>Next steps</h2>
+    <h2 id="next">Next steps</h2>
     <ul class="list-check">
       <li>Run the skill on the other FileMaker files in the solution.</li>
       <li>Measure AI answers on the same questions before and after annotation.</li>
