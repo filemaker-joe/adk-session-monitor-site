@@ -1,0 +1,30 @@
+name: Tune server web config
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test only, apply = change the live config (backs up first, rolls back on failure)"
+        type: choice
+        options:
+          - check
+          - apply
+        default: check
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up SSH
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 20 -H "$HOST" >> ~/.ssh/known_hosts
+      - name: Run
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+          MODE: ${{ inputs.mode }}
+        run: ssh -i ~/.ssh/deploy_key -o ConnectTimeout=30 "$USER_@$HOST" "bash -s -- $MODE" < scripts/tune-nginx.sh
