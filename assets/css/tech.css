@@ -98,3 +98,5 @@
 .faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--teal-500)}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{margin:0 0 14px}
+
+.updated{margin:14px 0 0;font-size:.88rem;color:#9fb2cc}
