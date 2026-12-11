@@ -118,6 +118,42 @@
   </div>
 </section>
 
+<section class="slider-section">
+  <div class="container">
+    <div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="What we do">
+      <div class="slides">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="eyebrow new">Hosting</div>
+        <h2>FileMaker hosting by those who know FileMaker</h2>
+        <p>Your FileMaker system hosted, secured and supported by specialists who have worked in the platform since 1998. One team for hosting and consulting.</p>
+        <div class="slide-actions"><a href="hosting/index.html" class="btn btn-primary">Explore FileMaker hosting</a><a href="consulting/index.html" class="btn btn-ghost-light">Talk to a consultant</a></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+        <div class="eyebrow new">Claris ADK</div>
+        <h2>ADK experts, before ADK ships</h2>
+        <p>We have attended most of the training Claris and industry experts have offered on the Agentic Development Kit, and we have taught FileMaker since 1992.</p>
+        <div class="slide-actions"><a href="agentic-development-kit/index.html" class="btn btn-primary">What ADK means for you</a><a href="agentic-development-kit/consulting.html" class="btn btn-ghost-light">Get set up with our help</a></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+        <div class="eyebrow new">Evaluations</div>
+        <h2>FileMaker evaluations</h2>
+        <p>Training, evaluation services and consulting have been pillars of our business since our first class in 1992. Get an expert second opinion on your FileMaker solution.</p>
+        <div class="slide-actions"><a href="contact/index.html" class="btn btn-primary">Ask about an evaluation</a><a href="consulting/index.html" class="btn btn-ghost-light">See our consulting services</a></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+        <div class="eyebrow new">Free Mac app</div>
+        <h2>ADK Monitor</h2>
+        <p>A free Mac app that lists every ADK process, marks each Healthy, Warning, Stuck or Dead, and stops the ones that hang. Runs entirely on your machine.</p>
+        <div class="slide-actions"><a href="adk-session-monitor/index.html" class="btn btn-primary">Get ADK Session Monitor</a><a href="adk-session-monitor/claude-code-not-responding-filemaker-adk.html" class="btn btn-ghost-light">Claude Code not responding?</a></div>
+      </div>
+      </div>
+      <button class="slider-arrow prev" aria-label="Previous slide">&#8249;</button>
+      <button class="slider-arrow next" aria-label="Next slide">&#8250;</button>
+      <div class="slider-dots"></div>
+    </div>
+  </div>
+</section>
+
 <section class="section-tint">
   <div class="container">
     <div class="grid-2" style="align-items:center;">
@@ -252,5 +288,18 @@
   </div>
 </footer>
 
+<script>
+(function(){var el=document.getElementById("slider");if(!el)return;
+var slides=[].slice.call(el.querySelectorAll(".slide")),dots=el.querySelector(".slider-dots"),n=0,t,paused=false;
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+slides.forEach(function(_,i){var b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1));b.onclick=function(){go(i);restart()};dots.appendChild(b)});
+function go(i){n=(i+slides.length)%slides.length;slides.forEach(function(s,j){s.classList.toggle("on",j===n);s.setAttribute("aria-hidden",j===n?"false":"true")});[].forEach.call(dots.children,function(d,j){d.classList.toggle("on",j===n)})}
+function restart(){clearInterval(t);if(!reduce)t=setInterval(function(){if(!paused)go(n+1)},6500)}
+el.querySelector(".prev").onclick=function(){go(n-1);restart()};el.querySelector(".next").onclick=function(){go(n+1);restart()};
+el.addEventListener("mouseenter",function(){paused=true});el.addEventListener("mouseleave",function(){paused=false});
+el.addEventListener("focusin",function(){paused=true});el.addEventListener("focusout",function(){paused=false});
+el.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(n-1);restart()}if(e.key==="ArrowRight"){go(n+1);restart()}});
+go(0);restart()})();
+</script>
 </body>
 </html>

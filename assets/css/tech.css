@@ -26,3 +26,23 @@
 .hero .hero-photo-frame{display:none}
 .hero{padding-bottom:84px;min-height:560px}
 @media(max-width:860px){.hero::before{opacity:.5;background-size:auto 70%}}
+
+/* home slider */
+.slider-section{padding:56px 0}
+.slider{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(700px 360px at 92% 0%,rgba(63,212,196,.30),transparent 70%),linear-gradient(120deg,#050f24,var(--navy-800));color:#fff;min-height:330px}
+.slider::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,15,36,.92) 35%,rgba(5,15,36,0) 80%),url(../img/hero-globe.svg) right center/auto 260% no-repeat;opacity:.55;pointer-events:none}
+.slides{position:relative;z-index:1;display:grid}
+.slide{grid-area:1/1;padding:52px 72px 78px;max-width:760px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+.slide.on{opacity:1;visibility:visible}
+.slide h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.4rem);margin:6px 0 12px}
+.slide p{color:#c3cee1;margin:0 0 22px;max-width:56ch;font-size:1.05rem}
+.slide-actions{display:flex;gap:14px;flex-wrap:wrap}
+.slider-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,15,36,.5);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.slider-arrow:hover{background:rgba(255,255,255,.18)}
+.slider-arrow.prev{left:14px}.slider-arrow.next{right:14px}
+.slider-dots{position:absolute;z-index:2;left:72px;bottom:28px;display:flex;gap:10px}
+.slider-dots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.slider-dots button.on{background:var(--teal-400);width:30px;border-radius:6px}
+.slider button:focus-visible,.slider a:focus-visible{outline:3px solid var(--teal-400);outline-offset:2px}
+@media(max-width:700px){.slide{padding:36px 24px 76px}.slider-dots{left:24px}.slider-arrow{top:auto;bottom:16px;transform:none}.slider-arrow.prev{left:auto;right:64px}.slider-arrow.next{right:14px}.slider::after{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
