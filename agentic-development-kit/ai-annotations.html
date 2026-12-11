@@ -99,6 +99,70 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can ADK set DDL annotations?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The filemaker command line tool in ADK sets a field's comment with update:field, but that operation has no annotation key. Annotations can only be set in Manage Database, which is why our skill automates it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which version of FileMaker do annotations need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "FileMaker 26.0.1 or later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between a comment, an annotation and a display name?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A comment is a short human note. A DDL annotation is read by AI tools and anything that reads the data definition language. A display name is the column header used in exports and table views."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I have to annotate every field?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Annotate every field you want the AI to see. Once any field in a table has an annotation, only annotated fields appear in that table's DDL, so a half-annotated table hides the rest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the skill work on Windows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. It drives FileMaker Pro through macOS accessibility, so it runs on macOS only, for now."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it safe to run on my file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It starts with a dry run, works only on the open file you name, and saves nothing until you click OK once at the end. If any step fails, the run stops and the changes are cancelled. Try it on a copy first and take a verified backup before touching the real file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does annotating fields make AI answers better?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The mechanism is simple: the AI reads what you wrote instead of guessing. We have not yet benchmarked the size of the improvement, and that comparison is our next step."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -135,7 +199,7 @@
     <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Claris Agentic Development Kit for FileMaker</a> / Comments and annotations</div>
     <div class="eyebrow new">New ADK Claude skill</div>
     <h1>Comments and annotations in FileMaker 26: why AI works better when they are filled in</h1>
-    <p style="max-width:62ch; font-size:1.05rem;">A white paper and a new Claude skill for FileMaker ADK projects. Prepared by Joe King, worldcloud, December 2026.</p>
+    <p style="max-width:62ch; font-size:1.05rem;">A white paper and a new Claude skill for FileMaker ADK projects. Prepared by Joe King, worldcloud, December 2026. Last updated <time datetime="2026-12-11">December 11, 2026</time>.</p>
   </div>
 </div>
 
@@ -149,7 +213,7 @@
       <div><b>&lt;10 min</b><span>for the whole file</span></div>
     </div>
     <nav class="toc" aria-label="On this page"><strong>On this page</strong>
-      <a href="#summary">Summary</a><a href="#install">Download and install</a><a href="#why">Why metadata matters</a><a href="#kinds">Three kinds of metadata</a><a href="#good">What good text looks like</a><a href="#gap">The ADK gap</a><a href="#skill">The skill</a><a href="#limits">Requirements and limits</a><a href="#results">Results</a><a href="#next">Next steps</a>
+      <a href="#summary">Summary</a><a href="#install">Download and install</a><a href="#why">Why metadata matters</a><a href="#kinds">Three kinds of metadata</a><a href="#good">What good text looks like</a><a href="#gap">The ADK gap</a><a href="#skill">The skill</a><a href="#limits">Requirements and limits</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#next">Next steps</a>
     </nav>
     <h2 id="summary">Summary</h2>
     <p>FileMaker 26 lets you describe every field in plain words, and AI tools read those words. A field called Status tells an AI nothing. A field called Status with the note "valid values are Draft, Sent and Failed" tells it exactly what it may write. Where a field has no description, the AI guesses. Guesses turn into wrong queries, wrong scripts and wrong exports.</p>
@@ -212,7 +276,7 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
 <circle cx="686" cy="86" r="30" fill="#0f2742"/><text x="686" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#fff">AI</text>
 <text x="420" y="150" font-family="Inter,sans-serif" font-size="14" fill="#47607a">Reads the facts, then writes the query.</text>
 <rect x="420" y="166" width="310" height="54" rx="8" fill="#d5f3ee"/><text x="434" y="190" font-family="Inter,sans-serif" font-size="13" fill="#0b5d52">Right value, right join, right field,</text><text x="434" y="208" font-family="Inter,sans-serif" font-size="13" fill="#0b5d52">deprecated fields avoided.</text>
-</svg><figcaption>The same AI and the same prompt. The only difference is what you wrote in the file.</figcaption></figure>
+</svg><figcaption>Diagram: an AI reading a Status field with no note guesses at values and joins, while the same AI reading an annotation that lists Draft, Sent and Failed writes the correct query.</figcaption></figure>
 
     <h3>What goes wrong without it</h3>
     <ul class="list-check">
@@ -248,7 +312,7 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
 <text x="532" y="66" font-size="13" fill="#47607a">Advanced, Customize names.</text><text x="532" y="84" font-size="13" fill="#47607a">ADK cannot set it.</text>
 <rect x="532" y="110" width="200" height="30" rx="15" fill="#fff" stroke="#ecc79a"/><text x="632" y="130" text-anchor="middle" font-size="13" fill="#0f2742">Export column headers</text>
 <text x="532" y="168" font-size="12" fill="#5a6f86">Short plain label</text></g>
-</svg><figcaption>Three kinds of metadata, and who reads each one.</figcaption></figure>
+</svg><figcaption>Diagram: field comments are read by people, DDL annotations are read by AI tools, and display names become export column headers. ADK can set only comments.</figcaption></figure>
     <div class="callout key"><strong>Two rules that decide how you annotate</strong><p>Two behaviours from the Claris documentation shape how you use these. First, once any field in a table has an annotation, only annotated fields appear in that table's DDL. A half-annotated table hides the rest from the AI. Annotate every field you want it to see. Second, in a table with no annotations at all, fields that have a comment appear in the DDL with the comment text. Annotations need FileMaker 26.0.1 or later.</p></div>
 
     <h2 id="good">What good annotation text looks like</h2>
@@ -280,7 +344,7 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
     <h2 id="skill">The skill: what it does and how it works</h2>
     <p>The skill, <code>filemaker-ddl-annotations</code>, is a Claude skill that lives in your ADK project and is used from Claude Code. <a href="https://github.com/filemaker-joe/FM_annotate/tree/audit-annotations-and-comments/.claude/skills/filemaker-ddl-annotations" target="_blank" rel="noopener">Download it from GitHub</a>. It sets two things for every field, in one pass: the DDL annotation and the display name. Annotation text and display names come from a tab-separated file, one row per field, so a person can review every word before anything is written. The text does not depend on what is in the Comment box. Comments are written separately with the ADK command line tool.</p>
     <h3>The steps</h3>
-    <figure class="fig"><svg viewBox="0 0 760 125" role="img" aria-labelledby="f3t"><title id="f3t">The seven steps from building the text to verifying the result</title><line x1="77" y1="48" x2="141" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="55" cy="48" r="22" fill="#0f2742"/><text x="55" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">1</text><text x="55" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Build</text><text x="55" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">the text</text><line x1="185" y1="48" x2="249" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="163" cy="48" r="22" fill="#0f2742"/><text x="163" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">2</text><text x="163" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Review</text><line x1="293" y1="48" x2="357" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="271" cy="48" r="22" fill="#0f2742"/><text x="271" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">3</text><text x="271" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Dry-run</text><line x1="401" y1="48" x2="465" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="379" cy="48" r="22" fill="#0f2742"/><text x="379" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">4</text><text x="379" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Back</text><text x="379" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">up, try a copy</text><line x1="509" y1="48" x2="573" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="487" cy="48" r="22" fill="#0f2742"/><text x="487" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">5</text><text x="487" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Write</text><line x1="617" y1="48" x2="681" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="595" cy="48" r="22" fill="#0f2742"/><text x="595" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">6</text><text x="595" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Commit once</text><circle cx="703" cy="48" r="22" fill="#0f2742"/><text x="703" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">7</text><text x="703" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Verify</text></svg><figcaption>Nothing is saved until step 6, and a person approves the text at step 2.</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 760 125" role="img" aria-labelledby="f3t"><title id="f3t">The seven steps from building the text to verifying the result</title><line x1="77" y1="48" x2="141" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="55" cy="48" r="22" fill="#0f2742"/><text x="55" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">1</text><text x="55" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Build</text><text x="55" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">the text</text><line x1="185" y1="48" x2="249" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="163" cy="48" r="22" fill="#0f2742"/><text x="163" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">2</text><text x="163" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Review</text><line x1="293" y1="48" x2="357" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="271" cy="48" r="22" fill="#0f2742"/><text x="271" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">3</text><text x="271" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Dry-run</text><line x1="401" y1="48" x2="465" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="379" cy="48" r="22" fill="#0f2742"/><text x="379" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">4</text><text x="379" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Back</text><text x="379" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">up, try a copy</text><line x1="509" y1="48" x2="573" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="487" cy="48" r="22" fill="#0f2742"/><text x="487" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">5</text><text x="487" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Write</text><line x1="617" y1="48" x2="681" y2="48" stroke="#9bdcd3" stroke-width="3"/><circle cx="595" cy="48" r="22" fill="#0f2742"/><text x="595" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">6</text><text x="595" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Commit once</text><circle cx="703" cy="48" r="22" fill="#0f2742"/><text x="703" y="54" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">7</text><text x="703" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" fill="#0f2742">Verify</text></svg><figcaption>Diagram: the seven steps of the filemaker-ddl-annotations skill, from building the text to verifying the result. Nothing is saved until step 6, and a person approves the text at step 2.</figcaption></figure>
 
     <ol class="steps">
       <li><strong>Build the text.</strong> Generator scripts read the schema, relationships and script bodies, and produce one row per field: table, field, annotation and display name. They apply the rules above, so Claude drafts the text and a person approves it.</li>
@@ -324,6 +388,17 @@ cp -R FM_annotate/.claude/skills/filemaker-ddl-annotations "/path/to/your-adk-pr
       </tbody>
     </table></div>
     <div class="callout warn"><strong>Not yet measured</strong><p>We have not yet measured how much better an AI performs on the annotated file. That comparison is the next step.</p></div>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Can ADK set DDL annotations?</summary><p>No. The <code>filemaker</code> command line tool in ADK sets a field's comment with <code>update:field</code>, but that operation has no annotation key. Annotations can only be set in Manage Database, which is why our skill automates it.</p></details>
+      <details><summary>Which version of FileMaker do annotations need?</summary><p>FileMaker 26.0.1 or later.</p></details>
+      <details><summary>What is the difference between a comment, an annotation and a display name?</summary><p>A comment is a short human note. A DDL annotation is read by AI tools and anything that reads the data definition language. A display name is the column header used in exports and table views.</p></details>
+      <details><summary>Do I have to annotate every field?</summary><p>Annotate every field you want the AI to see. Once any field in a table has an annotation, only annotated fields appear in that table's DDL, so a half-annotated table hides the rest.</p></details>
+      <details><summary>Does the skill work on Windows?</summary><p>Not yet. It drives FileMaker Pro through macOS accessibility, so it runs on macOS only, for now.</p></details>
+      <details><summary>Is it safe to run on my file?</summary><p>It starts with a dry run, works only on the open file you name, and saves nothing until you click OK once at the end. If any step fails, the run stops and the changes are cancelled. Try it on a copy first and take a verified backup before touching the real file.</p></details>
+      <details><summary>Does annotating fields make AI answers better?</summary><p>The mechanism is simple: the AI reads what you wrote instead of guessing. We have not yet benchmarked the size of the improvement, and that comparison is our next step.</p></details>
+    </div>
 
     <h2 id="next">Next steps</h2>
     <ul class="list-check">
