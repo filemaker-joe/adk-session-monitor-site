@@ -100,3 +100,32 @@
 .faq details p{margin:0 0 14px}
 
 .updated{margin:14px 0 0;font-size:.88rem;color:#9fb2cc}
+
+/* Header navigation: conventional dropdown and mobile menu */
+.nav-links .dropdown{display:flex;align-items:center;gap:2px}
+.dd-toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:4px}
+.dd-toggle:hover{color:var(--teal-500)}
+.dd-toggle svg{transition:transform .15s}
+.dropdown.open .dd-toggle svg,.dropdown:hover .dd-toggle svg{transform:rotate(180deg)}
+.dropdown-panel{top:100%;left:-12px;transform:none;min-width:240px;padding:8px;margin-top:12px}
+.dropdown::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.dropdown-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dropdown.open .dropdown-panel{display:block}
+.dropdown-panel a{padding:9px 12px;white-space:nowrap}
+.dropdown-panel small{display:none}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.nav-toggle span{display:block;height:2px;background:var(--ink);border-radius:2px}
+@media (max-width:880px){
+  .nav{position:relative;flex-wrap:wrap}
+  .nav-toggle{display:flex}
+  .nav-cta .btn-primary{display:none}
+  .nav.menu-open .nav-links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:8px 24px 16px;z-index:60}
+  .nav.menu-open .nav-links>li>a,.nav.menu-open .nav-links .dropdown>a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav.menu-open .nav-links .dropdown{flex-wrap:wrap}
+  .nav.menu-open .nav-links .dropdown>a{flex:1}
+  .nav.menu-open .dd-toggle{width:44px;height:44px;border-bottom:1px solid var(--line);border-radius:0}
+  .nav.menu-open .dropdown::after,.nav.menu-open .dropdown-panel::before{display:none}
+  .nav.menu-open .dropdown-panel{position:static;display:none;width:100%;box-shadow:none;border:0;padding:0 0 0 14px;margin:0;min-width:0}
+  .nav.menu-open .dropdown.open .dropdown-panel,.nav.menu-open .dropdown.open:hover .dropdown-panel{display:block}
+  .nav.menu-open .dropdown:not(.open):hover .dropdown-panel{display:none}
+}
